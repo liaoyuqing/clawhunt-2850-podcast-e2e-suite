@@ -22,6 +22,29 @@ jobs:
           mkdir -p artifacts reports
           { docker version; echo; docker compose version; } 2>&1 | tee artifacts/00-docker-version.txt
 
+      - name: Resolve object store image
+        shell: bash
+        run: |
+          set -o pipefail
+          : > artifacts/04-image-resolve.log
+          candidates=(
+            "minio/minio:RELEASE.2024-12-18T13-15-44Z"
+            "quay.io/minio/minio:RELEASE.2024-12-18T13-15-44Z"
+            "minio/minio:latest"
+            "quay.io/minio/minio:latest"
+          )
+          for image in "${candidates[@]}"; do
+            echo "trying ${image}" | tee -a artifacts/04-image-resolve.log
+            if docker pull "${image}" >> artifacts/04-image-resolve.log 2>&1; then
+              echo "resolved_image=${image}" | tee -a artifacts/04-image-resolve.log
+              echo "MINIO_IMAGE=${image}" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            echo "pull_failed ${image}" | tee -a artifacts/04-image-resolve.log
+          done
+          echo "resolved_image=none" | tee -a artifacts/04-image-resolve.log
+          exit 1
+
       - name: Pull images
         shell: bash
         run: |
@@ -29,7 +52,7 @@ jobs:
           : > artifacts/05-pull.log
           for attempt in 1 2 3 4; do
             echo "attempt ${attempt}" | tee -a artifacts/05-pull.log
-            if docker compose pull 2>&1 | tee -a artifacts/05-pull.log; then
+            if docker compose pull postgres redis 2>&1 | tee -a artifacts/05-pull.log; then
               echo "pull_result=ok" | tee -a artifacts/05-pull.log
               exit 0
             fi

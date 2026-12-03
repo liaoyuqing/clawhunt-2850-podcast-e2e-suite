@@ -25,7 +25,7 @@
 | `tests/helpers.py` | 业务动作封装 + **独立口径的指标 oracle**（不读被测代码的汇总逻辑） |
 | `tools/validate_feed.py` | Feed 结构校验器（19 项检查，单独进程执行，退出码即结论） |
 | `tools/run_local_e2e.py` | 本机单脚本跑法（无容器也可执行完整链路） |
-| `docker-compose.yml` | postgres / redis / api / tests 四服务编排（音频落本地卷，S3 驱动可切换） |
+| `docker-compose.yml` | postgres / redis / minio / api / tests 五服务编排（对象存储走 MinIO，S3 协议） |
 | `.github/workflows/e2e.yml` | CI：构建镜像 → 起栈 → 跑测试 → 计时 → 收日志与报告 |
 | `docs/REPORT.md` | 测试报告（步骤、断言、数值、耗时） |
 | `docs/checks/` | 原始执行日志与 JUnit 结果 |
@@ -126,9 +126,13 @@ schema 整个 DROP 掉，不污染库里的其他对象。
   `S3_BUCKET=podcast-media`，桶在 api 启动时自动创建；用例除了看接口返回值，还会在测试进程里
   用 boto3 直接 `head_object` + `list_objects_v2` 复核「对象确实落在桶里」，不只看被测服务怎么说。
   没有容器的场合把 `STORAGE_BACKEND` 留成 `local`（默认），走 `STORAGE_DIR` 目录，代码同一条路径。
-- **MinIO 镜像的拉取风险有兜底。** CI 先跑一个带 4 次重试的 `docker compose pull`，把拉取过程
-  写进 `artifacts/05-pull.log`；若 Docker Hub 匿名限流仍然失败，改成先在仓库变量里配好镜像仓库
-  再重试，或者换用自建 registry 的同一镜像 tag——不会退回本地卷冒充对象存储。
+- **镜像来源可替换，不写死单一 registry。** compose 里对象存储的镜像是
+  `${MINIO_IMAGE:-minio/minio:RELEASE.2024-12-18T13-15-44Z}`；CI 的「Resolve object store image」
+  一步按 Docker Hub 固定 tag → Quay 同 tag → 两个 registry 的 latest 顺序试拉，第一个拉通的写进
+  `MINIO_IMAGE` 并记在 `artifacts/04-image-resolve.log`，之后 compose 全部沿用同一镜像。
+  这样既保留了固定 tag 的可复现性，又不会因为某个 registry 的匿名限流把整条流水线卡死；
+  postgres 与 redis 的拉取另有 4 次重试，过程写进 `artifacts/05-pull.log`。
+  无论走哪个 registry，对象存储始终是真的 MinIO 服务，不会退回本地卷冒充。
 
 ## 已知边界
 
