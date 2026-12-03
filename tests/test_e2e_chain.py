@@ -20,7 +20,9 @@ from .helpers import (
     create_episode,
     create_program,
     expected_metrics,
+    expected_storage_backend,
     record_license_document,
+    s3_head_object,
     submit_and_confirm,
     upload_audio,
 )
@@ -71,7 +73,23 @@ def test_03_upload_audio_to_object_store(client, seed, state):
     assert fetched.status_code == 200, fetched.text
     detail = fetched.json()
     assert detail["object_exists"] is True
-    print(f"[STEP 3] storage_key={asset['storage_key']} size={asset['size_bytes']} backend={detail['storage_backend']}")
+
+    backend = detail["storage_backend"]["backend"]
+    assert backend == expected_storage_backend(), f"expected {expected_storage_backend()} storage, got {backend}"
+    object_evidence = ""
+    if backend == "s3":
+        head = s3_head_object(asset["storage_key"])
+        assert head["content_length"] == seed["audio"]["size_bytes"]
+        assert head["content_type"] == seed["audio"]["content_type"]
+        assert head["listed"] is True
+        object_evidence = (
+            f" bucket={head['bucket']} head_object=OK listed=OK"
+            f" content_length={head['content_length']} content_type={head['content_type']}"
+        )
+    print(
+        f"[STEP 3] storage={backend} storage_key={asset['storage_key']}"
+        f" size={asset['size_bytes']} sha256={asset['sha256'][:12]}...{object_evidence}"
+    )
 
 
 def test_04_bind_two_guests_and_record_licences(client, seed, state):

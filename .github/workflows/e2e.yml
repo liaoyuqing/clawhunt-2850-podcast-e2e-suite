@@ -22,6 +22,23 @@ jobs:
           mkdir -p artifacts reports
           { docker version; echo; docker compose version; } 2>&1 | tee artifacts/00-docker-version.txt
 
+      - name: Pull images
+        shell: bash
+        run: |
+          set -o pipefail
+          : > artifacts/05-pull.log
+          for attempt in 1 2 3 4; do
+            echo "attempt ${attempt}" | tee -a artifacts/05-pull.log
+            if docker compose pull 2>&1 | tee -a artifacts/05-pull.log; then
+              echo "pull_result=ok" | tee -a artifacts/05-pull.log
+              exit 0
+            fi
+            echo "pull_result=retry_after_failure" | tee -a artifacts/05-pull.log
+            sleep 25
+          done
+          echo "pull_result=failed" | tee -a artifacts/05-pull.log
+          exit 1
+
       - name: Build images
         shell: bash
         run: |
@@ -32,7 +49,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          docker compose up -d --wait --wait-timeout 300 postgres redis api 2>&1 | tee artifacts/20-up.log
+          docker compose up -d --wait --wait-timeout 420 postgres redis minio api 2>&1 | tee artifacts/20-up.log
 
       - name: Stack status
         shell: bash
@@ -45,6 +62,25 @@ jobs:
         run: |
           set -o pipefail
           docker compose exec -T postgres psql -U podcast -d podcast -c "select version();" 2>&1 | tee artifacts/22-postgres-version.txt
+
+      - name: MinIO health and bucket
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            echo "== mc ready local (inside the minio container) =="
+            docker compose exec -T minio mc ready local
+            echo
+            echo "== health endpoint seen from the api container =="
+            docker compose exec -T api python -c "import urllib.request; print('status', urllib.request.urlopen('http://minio:9000/minio/health/live', timeout=5).status)"
+            echo
+            echo "== bucket head via boto3 from the api container =="
+            docker compose exec -T api python -c "import os, boto3; from botocore.config import Config; c = boto3.client('s3', endpoint_url=os.environ['S3_ENDPOINT_URL'], region_name=os.environ.get('S3_REGION', 'us-east-1'), aws_access_key_id=os.environ['S3_ACCESS_KEY'], aws_secret_access_key=os.environ['S3_SECRET_KEY'], config=Config(signature_version='s3v4', s3={'addressing_style': 'path'})); print('bucket', os.environ['S3_BUCKET'], 'status', c.head_bucket(Bucket=os.environ['S3_BUCKET'])['ResponseMetadata']['HTTPStatusCode'])"
+            echo
+            echo "== mc ls of the media bucket =="
+            docker compose exec -T minio mc alias set e2e http://minio:9000 podcast-minio podcast-minio-secret > /dev/null
+            docker compose exec -T minio mc ls e2e/podcast-media || true
+          } 2>&1 | tee artifacts/23-minio-health.txt
 
       - name: Run e2e suite
         shell: bash
@@ -61,6 +97,19 @@ jobs:
             echo "suite_finished_at=$(date -u -d @$end +%Y-%m-%dT%H:%M:%SZ)"
           } | tee artifacts/31-timing.txt
           exit $status
+
+      - name: Object store contents after the run
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "== mc ls -r of the media bucket after the suite =="
+            docker compose exec -T minio mc alias set e2e http://minio:9000 podcast-minio podcast-minio-secret > /dev/null
+            docker compose exec -T minio mc ls -r e2e/podcast-media
+            echo
+            echo "== bucket disk usage =="
+            docker compose exec -T minio mc du e2e/podcast-media
+          } 2>&1 | tee artifacts/24-minio-objects.txt || true
 
       - name: Collected reports
         if: always()

@@ -5,6 +5,7 @@ import hashlib
 import io
 import os
 import pathlib
+import time
 
 from .config import settings
 
@@ -62,10 +63,34 @@ class S3Storage:
     def ensure_bucket(self) -> None:
         from botocore.exceptions import ClientError
 
+        last_error: Exception | None = None
+        for _ in range(30):
+            try:
+                self.client.head_bucket(Bucket=self.bucket)
+                return
+            except ClientError as error:
+                code = str(error.response.get("Error", {}).get("Code", ""))
+                if code in {"404", "NoSuchBucket", "NotFound"}:
+                    try:
+                        self.client.create_bucket(Bucket=self.bucket)
+                        return
+                    except ClientError as create_error:
+                        last_error = create_error
+                else:
+                    last_error = error
+            except Exception as error:  # object store not reachable yet
+                last_error = error
+            time.sleep(2)
+        raise RuntimeError(f"object store bucket '{self.bucket}' is not usable: {last_error}")
+
+    def probe(self) -> dict:
+        """Liveness probe for the object store: bucket reachable and owned by this key."""
         try:
-            self.client.head_bucket(Bucket=self.bucket)
-        except ClientError:
-            self.client.create_bucket(Bucket=self.bucket)
+            head = self.client.head_bucket(Bucket=self.bucket)
+            status = head.get("ResponseMetadata", {}).get("HTTPStatusCode", 200)
+            return {"ok": True, "bucket": self.bucket, "endpoint": settings.s3_endpoint_url, "status": status}
+        except Exception as error:
+            return {"ok": False, "bucket": self.bucket, "endpoint": settings.s3_endpoint_url, "error": type(error).__name__}
 
     def put(self, key: str, data: bytes, content_type: str) -> dict:
         self.client.put_object(Bucket=self.bucket, Key=key, Body=data, ContentType=content_type)

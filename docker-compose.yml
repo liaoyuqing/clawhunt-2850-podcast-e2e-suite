@@ -21,25 +21,44 @@ services:
       timeout: 3s
       retries: 30
 
+  minio:
+    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: podcast-minio
+      MINIO_ROOT_PASSWORD: podcast-minio-secret
+      MINIO_BROWSER: "off"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "mc ready local || curl -fsS http://minio:9000/minio/health/live"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
   api:
     build: .
     command: ["python", "-m", "app.serve"]
     environment: &app_env
       DATABASE_URL: postgresql+psycopg://podcast:podcast@postgres:5432/podcast
       REDIS_URL: redis://redis:6379/0
-      STORAGE_BACKEND: local
-      STORAGE_DIR: /srv/_local/storage
+      STORAGE_BACKEND: s3
+      S3_ENDPOINT_URL: http://minio:9000
+      S3_ACCESS_KEY: podcast-minio
+      S3_SECRET_KEY: podcast-minio-secret
+      S3_BUCKET: podcast-media
+      S3_REGION: us-east-1
       FEED_BASE_URL: http://api:8000
       SCHEMA_MODE: alembic
       RUN_MIGRATIONS: "1"
       LICENSE_TOKEN_SECRET: compose-test-secret
       LICENSE_TOKEN_TTL_HOURS: "72"
-    volumes:
-      - media:/srv/_local/storage
     depends_on:
       postgres:
         condition: service_healthy
       redis:
+        condition: service_healthy
+      minio:
         condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://api:8000/healthz', timeout=3)\""]
@@ -60,6 +79,7 @@ services:
       <<: *app_env
       API_BASE_URL: http://api:8000
       SCHEMA_MODE: alembic
+      EXPECT_STORAGE_BACKEND: s3
     depends_on:
       api:
         condition: service_healthy
@@ -67,4 +87,4 @@ services:
       - ./reports:/reports
 
 volumes:
-  media:
+  minio-data:

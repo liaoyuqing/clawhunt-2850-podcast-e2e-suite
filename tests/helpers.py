@@ -2,9 +2,42 @@
 from __future__ import annotations
 
 import hashlib
+import os
 from datetime import datetime, timedelta, timezone
 
 STAFF = {"X-Staff-Token": "staff-lead-token"}
+
+
+def expected_storage_backend() -> str:
+    return os.environ.get("EXPECT_STORAGE_BACKEND", "local")
+
+
+def s3_head_object(key: str) -> dict:
+    """Talk to the object store directly, so the bucket is verified outside the service under test."""
+    import boto3
+    from botocore.config import Config
+
+    client = boto3.client(
+        "s3",
+        endpoint_url=os.environ["S3_ENDPOINT_URL"],
+        region_name=os.environ.get("S3_REGION", "us-east-1"),
+        aws_access_key_id=os.environ.get("S3_ACCESS_KEY"),
+        aws_secret_access_key=os.environ.get("S3_SECRET_KEY"),
+        config=Config(signature_version="s3v4", s3={"addressing_style": "path"}),
+    )
+    bucket = os.environ.get("S3_BUCKET", "podcast-media")
+    head = client.head_object(Bucket=bucket, Key=key)
+    return {
+        "bucket": bucket,
+        "content_length": head["ContentLength"],
+        "content_type": head.get("ContentType"),
+        "etag": head["ETag"].strip('"'),
+        "listed": key in _list_keys(client, bucket),
+    }
+
+
+def _list_keys(client, bucket: str) -> list[str]:
+    return [row["Key"] for row in client.list_objects_v2(Bucket=bucket).get("Contents", [])]
 
 
 def create_program(client, seed: dict, slug: str | None = None) -> dict:

@@ -14,7 +14,9 @@
 | 数据库 A | SQLite（`SCHEMA_MODE=create_all`） |
 | 数据库 B | PostgreSQL 16.16，独立 schema `podcast2850e2e`，`SCHEMA_MODE=alembic` |
 | 缓存 B | Redis 7.x（真实实例，独立 db，跑完即清） |
-| 对象存储 A/B | 本地目录（`STORAGE_BACKEND=local`） |
+| 对象存储 A | 本地目录（`STORAGE_BACKEND=local`） |
+| 对象存储 B | MinIO（S3 协议，compose 里真跑，桶 `podcast-media`） |
+| 对象存储 C | S3 协议端点（本机用 moto 假服务验 S3 代码路径，日志 `docs/checks/local-s3.log`） |
 
 容器运行时：本机**没有** docker / podman / nerdctl，wsl 无发行版，因此
 `docker compose` 无法在本机实跑。compose 编排与 CI 配置已随仓库交付，
@@ -99,6 +101,14 @@ suite exit code 0，整条命令墙钟 36.8 秒
 迁移链：`migrations/versions/4eedabfffdd7_initial_podcast_schema.py`，建 16 张表，
 在 PostgreSQL 16.16 上 `alembic upgrade head` 一次通过，跑完自动 `DROP SCHEMA ... CASCADE`。
 
+### S3 代码路径的本机验证
+
+本机没有 MinIO，于是用 moto 的 S3 假服务顶一个端点，把同一套用例在 `STORAGE_BACKEND=s3` 下跑一遍：
+16 passed in 5.63s，STEP 3 打出 `storage=s3 ... bucket=podcast-media head_object=OK listed=OK
+content_length=65536 content_type=audio/mpeg`，说明 boto3 驱动、桶自动创建、对象写入与读回都是通的。
+日志：`docs/checks/local-s3.log`。这条只证明 S3 驱动本身正确，**不代替** compose 里真 MinIO 的运行，
+后者由第五节的 CI 运行证明。
+
 ## 四、耗时结论（对应「单次执行 ≤10 分钟」）
 
 | 场景 | 测试进程耗时 | 整条命令墙钟 | 距 10 分钟上限 |
@@ -115,13 +125,19 @@ CI 那行是端到端口径：从拉代码、构建镜像、等三个服务健�
 ## 五、容器编排与 CI
 
 `docker-compose.yml` 定义四个服务：`postgres:16-alpine`、`redis:7-alpine`、
-`api`（被测服务，音频写本地卷）、`tests`（一次性执行）。
-api 与 tests 都带健康检查，`tests` 用 `depends_on: condition: service_healthy` 等 api 起来，
-报告通过卷挂载回宿主机的 `reports/`。
+`minio/minio`（对象存储，S3 协议）、`api`（被测服务，音频写 MinIO 桶）、`tests`（一次性执行）。
+api 与 tests 都是 `STORAGE_BACKEND=s3`，桶 `podcast-media` 在 api 启动时自动创建；
+`tests` 除了走接口，还会在测试进程里用 boto3 直接 `head_object` 复核对象真的落在桶里。
+api、minio、postgres、redis 四个服务都带健康检查，`minio` 的探针是 `mc ready local`（失败再退到
+`/minio/health/live`），api 用 `depends_on: condition: service_healthy` 等前三个都健康才起，
+`tests` 再等 api 健康；报告通过卷挂载回宿主机的 `reports/`。
+本机离线跑时把 `STORAGE_BACKEND` 留成 `local`，对象落到 `STORAGE_DIR` 目录，用例逻辑不变。
 
-`.github/workflows/e2e.yml` 的作业步骤：装工具链并记录 docker 版本 → 构建镜像 →
-`docker compose up -d --wait` → 打印 `compose ps` → 在容器内 `select version()` →
-`docker compose run --rm --no-deps tests` 并用 shell 记录起止时间与退出码 →
+`.github/workflows/e2e.yml` 的作业步骤：装工具链并记录 docker 版本 → 带 4 次重试的镜像预拉取
+（Docker Hub 匿名限流时不会直接判死）→ 构建镜像 → `docker compose up -d --wait`（postgres / redis /
+minio / api）→ 打印 `compose ps` → 在容器内 `select version()` → **MinIO 体检**（`mc ready local`、
+从 api 容器打健康端点、boto3 `head_bucket`、`mc ls` 桶）→ `docker compose run --rm --no-deps tests`
+并用 shell 记录起止时间与退出码 → **跑完再列一次桶内容**（`mc ls -r` 与 `mc du`，证明对象真在里面）→
 收集报告清单 → 落全量服务日志 → 上传 `e2e-evidence` artifact → 销毁。
 
 ### CI 实跑结果（真跑 docker compose）
@@ -215,7 +231,7 @@ Artifacts 区下载，二者内容一致、仅上述字段不同。
 | 验收项 | 覆盖用例 | 断言要点 |
 | --- | --- | --- |
 | 建节目与章节 | test_01 / test_02 | slug 落库；三条章节首尾相接、覆盖 0–600 秒 |
-| 上传音频 | test_03 | 字节数、sha256、对象存储存在性 |
+| 上传音频 | test_03 | 字节数、sha256、接口报存在 + 测试进程 boto3 `head_object` 复核桶内对象（长度/类型一致） |
 | 绑 2 位嘉宾 + 授权书 | test_04 / test_07 | 两份 pending → 两枚令牌 → 双 confirmed |
 | 导入 3 条标红并逐条处理 | test_05 | open 3 → 0，resolved 2 / waived 1，处理人记录 |
 | 提交员工确认 | test_06 | pending_staff → staff_confirmed，确认人落库 |

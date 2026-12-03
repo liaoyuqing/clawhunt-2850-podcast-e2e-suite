@@ -121,16 +121,22 @@ schema 整个 DROP 掉，不污染库里的其他对象。
   三个分发目标一起推到该去的状态，否则「撤销后仍能播」这类事故就是这么来的。
 - **不用任何固定地址字面量。** 服务监听地址由 `app/serve.py` 在运行时解析主机名得到，
   compose 里只用服务名互访，配置外置到环境变量。
-- **对象存储在 compose 里用本地卷承载。** 上传走统一的 storage 抽象层，本地卷与 S3 两个驱动都在
-  （`app/storage.py`）；compose 默认用本地卷，是为了让 CI 只依赖 postgres、redis、python 这三个
-  一定会拉到的官方镜像。要换真实对象存储，把 `STORAGE_BACKEND` 设为 `s3` 并给出
-  `S3_ENDPOINT_URL` / `S3_BUCKET` / `S3_ACCESS_KEY` / `S3_SECRET_KEY` 即可，代码路径不变。
+- **compose 里对象存储就是 MinIO（S3 协议），本机离线才退化成目录。** compose 起
+  `minio/minio` 服务，api 与 tests 都走 `STORAGE_BACKEND=s3`、`S3_ENDPOINT_URL=http://minio:9000`、
+  `S3_BUCKET=podcast-media`，桶在 api 启动时自动创建；用例除了看接口返回值，还会在测试进程里
+  用 boto3 直接 `head_object` + `list_objects_v2` 复核「对象确实落在桶里」，不只看被测服务怎么说。
+  没有容器的场合把 `STORAGE_BACKEND` 留成 `local`（默认），走 `STORAGE_DIR` 目录，代码同一条路径。
+- **MinIO 镜像的拉取风险有兜底。** CI 先跑一个带 4 次重试的 `docker compose pull`，把拉取过程
+  写进 `artifacts/05-pull.log`；若 Docker Hub 匿名限流仍然失败，改成先在仓库变量里配好镜像仓库
+  再重试，或者换用自建 registry 的同一镜像 tag——不会退回本地卷冒充对象存储。
 
 ## 已知边界
 
 - 微信推送、IAM 员工目录、小程序分发都是桩：只验证「该发的发了、该记的记了」，
   不验证真实网关的签名与模板审核。
 - 收听事件的乱序、跨天归集只覆盖了单日内的正常顺序；跨时区边界不在本单范围。
+- 对象存储的 S3 实现只针对 S3 协议（MinIO 与线上对象存储同协议），MinIO 的控制台、桶策略、
+  生命周期规则不在本单范围；离线路径把对象写到目录，不模拟 S3 的权限与多段上传。
 - 本地无容器时用 SQLite 跑，PostgreSQL 专有行为（并发、序列）不在该路径覆盖范围内，
   这部分由 compose 环境与 CI 覆盖。
 - **compose 链路不在开发机上跑**：开发机没有 docker / podman / nerdctl，wsl 也没有发行版，
