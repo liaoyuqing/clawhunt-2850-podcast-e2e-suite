@@ -1,0 +1,75 @@
+﻿C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+System.Management.Automation.RemoteException
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.3.4, pluggy-1.7.0 -- C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+metadata: {'Python': '3.11.9', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.3.4', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.170.27', 'asyncio': '1.5.0', 'cov': '6.0.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0', 'anyio': '4.15.1', 'hydra-core': '1.3.2', 'typeguard': '4.5.2'}, 'JAVA_HOME': 'D:\\dev\\jdk-17.0.20+8'}
+rootdir: E:\AI接单\Clawhunt-2\delivery\work\2850\repo
+configfile: pytest.ini
+testpaths: tests
+plugins: hypothesis-6.170.27, asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 17 items
+
+tests/test_e2e_chain.py::test_01_create_program_and_episode 
+[STEP 1] program=ccdf67e6-5b76-42b6-bd10-40ce498c281a episode=a5f9b90b-d962-427d-8779-e51a3dbf5e44 status=draft subscriber=created
+PASSED
+tests/test_e2e_chain.py::test_02_add_chapters [STEP 2] chapters=3 coverage_end_sec=600
+PASSED
+tests/test_e2e_chain.py::test_03_upload_audio_to_object_store [STEP 3] storage_key=podcasts/ccdf67e6-5b76-42b6-bd10-40ce498c281a/a5f9b90b-d962-427d-8779-e51a3dbf5e44/master.mp3 size=65536 backend={'backend': 'local', 'root': '_local\\storage'}
+PASSED
+tests/test_e2e_chain.py::test_04_bind_two_guests_and_record_licences [STEP 4] guests=['林见川', '苏念白'] licences=recorded
+PASSED
+tests/test_e2e_chain.py::test_05_import_three_red_flags_and_handle_each [STEP 5] flags_imported=3 open=0 resolved=2 waived=1
+PASSED
+tests/test_e2e_chain.py::test_06_submit_for_staff_review_and_confirm [STEP 6] status=staff_confirmed by=staff-0001
+PASSED
+tests/test_e2e_chain.py::test_07_both_guests_confirm_with_tokens [STEP 7] licences_confirmed=2 open_flags=0
+PASSED
+tests/test_e2e_chain.py::test_08_publish_episode [STEP 8] status=published guid=founder-salon-e2e-s01e12-a5f9b90b pushes=1 distributions=3
+PASSED
+tests/test_e2e_chain.py::test_09_feed_contains_item_and_validator_passes check root_is_rss = PASS (rss)
+check rss_version_2 = PASS (2.0)
+check channel_present = PASS
+check channel_title = PASS
+check channel_link = PASS
+check channel_description = PASS
+check channel_language = PASS
+check channel_itunes_author = PASS
+check item_count_match = PASS (expected=1 actual=1)
+check items_present = PASS
+check item[0].title = PASS
+check item[0].guid = PASS
+check item[0].guid_unique = PASS (founder-salon-e2e-s01e12-a5f9b90b)
+check item[0].pubDate_rfc2822 = PASS (Thu, 03 Dec 2026 08:58:56 GMT)
+check item[0].enclosure = PASS
+check item[0].enclosure_url = PASS (https://podcast.example.com/media/podcasts/ccdf67e6-5b76-42b6-bd10-40ce498c281a/a5f9b90b-d962-427d-8779-e51a3dbf5e44/master.mp3)
+check item[0].enclosure_length_int = PASS (65536)
+check item[0].enclosure_type_audio = PASS (audio/mpeg)
+check expected_guid_present = PASS (founder-salon-e2e-s01e12-a5f9b90b)
+items=1 checks=19 errors=0
+RESULT: PASS
+[STEP 9] feed item present, validate_feed.py exit=0
+PASSED
+tests/test_e2e_chain.py::test_10_subscriber_receives_one_wechat_push [STEP 10] wechat_stub_messages=1 openid=openid-fictional-0001
+PASSED
+tests/test_e2e_chain.py::test_11_ingest_200_listen_events_idempotently [STEP 11] inserted=200 replay_inserted=0 duplicate_rows=200
+PASSED
+tests/test_e2e_chain.py::test_12_daily_rollup_feeds_dashboard [STEP 12] rollup plays=40 unique=40 seconds=15600 completes=10 rate=25.0 dashboard_ok
+PASSED
+tests/test_e2e_chain.py::test_13_revoke_licence_takes_episode_down [STEP 13] licence revoked -> episode unpublished, feed item removed, distributions pending_takedown
+PASSED
+tests/test_negative_cases.py::test_publish_requires_every_guest_licence [NEG 1] publish blocked codes=['LICENSE_NOT_CONFIRMED'] pending_guest=c0194eac-2817-4770-b24d-d17839203c6a
+PASSED
+tests/test_negative_cases.py::test_publish_requires_open_flags_cleared [NEG 2] open flag blocks publish; after resolving the same episode publishes
+PASSED
+tests/test_negative_cases.py::test_expired_confirmation_token_returns_410 [NEG 3] expired token -> 410 TOKEN_EXPIRED; valid token still confirms
+PASSED
+tests/test_negative_cases.py::test_staff_endpoints_reject_missing_identity [NEG 4] anonymous 401, non-reviewer role 403
+PASSED
+
+- generated xml file: E:\AI接单\Clawhunt-2\delivery\work\2850\repo\docs\checks\local-postgres.xml -
+============================= 17 passed in 40.75s =============================

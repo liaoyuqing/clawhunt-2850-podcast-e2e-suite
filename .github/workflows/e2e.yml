@@ -1,0 +1,91 @@
+name: e2e-compose
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/checks/**"
+      - "docs/REPORT.md"
+      - "README.md"
+  workflow_dispatch:
+
+jobs:
+  compose-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain versions
+        shell: bash
+        run: |
+          mkdir -p artifacts reports
+          { docker version; echo; docker compose version; } 2>&1 | tee artifacts/00-docker-version.txt
+
+      - name: Build images
+        shell: bash
+        run: |
+          set -o pipefail
+          docker compose build 2>&1 | tee artifacts/10-build.log
+
+      - name: Start stack
+        shell: bash
+        run: |
+          set -o pipefail
+          docker compose up -d --wait --wait-timeout 300 postgres redis api 2>&1 | tee artifacts/20-up.log
+
+      - name: Stack status
+        shell: bash
+        run: |
+          set -o pipefail
+          docker compose ps 2>&1 | tee artifacts/21-ps.txt
+
+      - name: Database version
+        shell: bash
+        run: |
+          set -o pipefail
+          docker compose exec -T postgres psql -U podcast -d podcast -c "select version();" 2>&1 | tee artifacts/22-postgres-version.txt
+
+      - name: Run e2e suite
+        shell: bash
+        run: |
+          set -o pipefail
+          start=$(date +%s)
+          status=0
+          docker compose run --rm --no-deps tests 2>&1 | tee artifacts/30-pytest.log || status=$?
+          end=$(date +%s)
+          {
+            echo "suite_exit_code=$status"
+            echo "suite_duration_sec=$((end - start))"
+            echo "suite_started_at=$(date -u -d @$start +%Y-%m-%dT%H:%M:%SZ)"
+            echo "suite_finished_at=$(date -u -d @$end +%Y-%m-%dT%H:%M:%SZ)"
+          } | tee artifacts/31-timing.txt
+          exit $status
+
+      - name: Collected reports
+        if: always()
+        shell: bash
+        run: |
+          ls -l reports artifacts 2>&1 | tee artifacts/32-report-files.txt
+
+      - name: Service logs
+        if: always()
+        shell: bash
+        run: |
+          docker compose logs --no-color > artifacts/40-compose-logs.txt 2>&1 || true
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-evidence
+          path: |
+            artifacts
+            reports
+          if-no-files-found: error
+
+      - name: Teardown
+        if: always()
+        shell: bash
+        run: |
+          docker compose down -v --remove-orphans || true

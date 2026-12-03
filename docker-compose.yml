@@ -1,0 +1,70 @@
+name: podcast-e2e
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: podcast
+      POSTGRES_USER: podcast
+      POSTGRES_PASSWORD: podcast
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U podcast -d podcast"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: .
+    command: ["python", "-m", "app.serve"]
+    environment: &app_env
+      DATABASE_URL: postgresql+psycopg://podcast:podcast@postgres:5432/podcast
+      REDIS_URL: redis://redis:6379/0
+      STORAGE_BACKEND: local
+      STORAGE_DIR: /srv/_local/storage
+      FEED_BASE_URL: http://api:8000
+      SCHEMA_MODE: alembic
+      RUN_MIGRATIONS: "1"
+      LICENSE_TOKEN_SECRET: compose-test-secret
+      LICENSE_TOKEN_TTL_HOURS: "72"
+    volumes:
+      - media:/srv/_local/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://api:8000/healthz', timeout=3)\""]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  tests:
+    build: .
+    command:
+      - pytest
+      - -v
+      - -s
+      - --junitxml=/reports/junit.xml
+      - --html=/reports/report.html
+      - --self-contained-html
+    environment:
+      <<: *app_env
+      API_BASE_URL: http://api:8000
+      SCHEMA_MODE: alembic
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - ./reports:/reports
+
+volumes:
+  media:
