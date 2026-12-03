@@ -1,0 +1,161 @@
+redis-1     | 1:C 03 Dec 2026 13:03:54.450 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+redis-1     | 1:C 03 Dec 2026 13:03:54.450 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1     | 1:C 03 Dec 2026 13:03:54.450 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+redis-1     | 1:C 03 Dec 2026 13:03:54.450 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+redis-1     | 1:M 03 Dec 2026 13:03:54.451 * monotonic clock: POSIX clock_gettime
+redis-1     | 1:M 03 Dec 2026 13:03:54.452 * Running mode=standalone, port=6379.
+minio-1     | [38;5;6m [38;5;5m13:03:54.43 [0m[38;5;2mINFO [0m ==> 
+api-1       | INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+minio-1     | [38;5;6m [38;5;5m13:03:54.43 [0m[38;5;2mINFO [0m ==> [1mWelcome to the Bitnami minio container[0m
+api-1       | INFO  [alembic.runtime.migration] Will assume transactional DDL.
+minio-1     | [38;5;6m [38;5;5m13:03:54.43 [0m[38;5;2mINFO [0m ==> Subscribe to project updates by watching [1mhttps://github.com/bitnami/containers[0m
+api-1       | INFO  [alembic.runtime.migration] Running upgrade  -> 4eedabfffdd7, initial podcast schema
+api-1       | INFO:     Started server process [1]
+redis-1     | 1:M 03 Dec 2026 13:03:54.452 * Server initialized
+redis-1     | 1:M 03 Dec 2026 13:03:54.452 * Ready to accept connections tcp
+postgres-1  | The files belonging to this database system will be owned by user "postgres".
+postgres-1  | This user must also own the server process.
+postgres-1  | 
+postgres-1  | The database cluster will be initialized with locale "en_US.utf8".
+postgres-1  | The default database encoding has accordingly been set to "UTF8".
+postgres-1  | The default text search configuration will be set to "english".
+postgres-1  | 
+postgres-1  | Data page checksums are disabled.
+postgres-1  | 
+postgres-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgres-1  | creating subdirectories ... ok
+postgres-1  | selecting dynamic shared memory implementation ... posix
+postgres-1  | selecting default max_connections ... 100
+postgres-1  | selecting default shared_buffers ... 128MB
+minio-1     | [38;5;6m [38;5;5m13:03:54.43 [0m[38;5;2mINFO [0m ==> Did you know there are enterprise versions of the Bitnami catalog? For enhanced secure software supply chain features, unlimited pulls from Docker, LTS support, or application customization, see Bitnami Premium or Tanzu Application Catalog. See https://www.arrow.com/globalecs/na/vendors/bitnami/ for more information.
+minio-1     | [38;5;6m [38;5;5m13:03:54.43 [0m[38;5;2mINFO [0m ==> 
+minio-1     | 
+minio-1     | INFO: Formatting 1st pool, 1 set(s), 1 drives per set.
+minio-1     | INFO: WARNING: Host local has more than 0 drives of set. A host failure will result in data becoming unavailable.
+minio-1     | MinIO Object Storage Server
+minio-1     | Copyright: 2015-2026 MinIO, Inc.
+minio-1     | License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+minio-1     | Version: DEVELOPMENT.2025-05-24T17-08-30Z (go1.24.2 linux/amd64)
+minio-1     | 
+minio-1     | API: http://container-ip:9000  http://container-ip:9000 
+minio-1     | 
+minio-1     | Docs: https://docs.min.io
+api-1       | INFO:     Waiting for application startup.
+postgres-1  | selecting default time zone ... UTC
+api-1       | INFO:     Application startup complete.
+postgres-1  | creating configuration files ... ok
+postgres-1  | running bootstrap script ... ok
+postgres-1  | sh: locale: not found
+postgres-1  | 2026-12-03 13:03:54.951 UTC [35] WARNING:  no usable system locales were found
+postgres-1  | performing post-bootstrap initialization ... ok
+postgres-1  | initdb: warning: enabling "trust" authentication for local connections
+postgres-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1  | syncing data to disk ... ok
+postgres-1  | 
+postgres-1  | 
+postgres-1  | Success. You can now start the database server using:
+postgres-1  | 
+postgres-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgres-1  | 
+postgres-1  | waiting for server to start....2026-12-03 13:03:55.538 UTC [41] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres-1  | 2026-12-03 13:03:55.539 UTC [41] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-12-03 13:03:55.542 UTC [44] LOG:  database system was shut down at 2026-12-03 13:03:55 UTC
+postgres-1  | 2026-12-03 13:03:55.546 UTC [41] LOG:  database system is ready to accept connections
+postgres-1  |  done
+postgres-1  | server started
+postgres-1  | CREATE DATABASE
+postgres-1  | 
+postgres-1  | 
+postgres-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgres-1  | 
+postgres-1  | waiting for server to shut down...2026-12-03 13:03:55.688 UTC [41] LOG:  received fast shutdown request
+postgres-1  | .2026-12-03 13:03:55.688 UTC [41] LOG:  aborting any active transactions
+postgres-1  | 2026-12-03 13:03:55.692 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+postgres-1  | 2026-12-03 13:03:55.692 UTC [42] LOG:  shutting down
+postgres-1  | 2026-12-03 13:03:55.692 UTC [42] LOG:  checkpoint starting: shutdown immediate
+postgres-1  | 2026-12-03 13:03:55.709 UTC [42] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.014 s, sync=0.002 s, total=0.018 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
+postgres-1  | 2026-12-03 13:03:55.717 UTC [41] LOG:  database system is shut down
+postgres-1  |  done
+postgres-1  | server stopped
+postgres-1  | 
+postgres-1  | PostgreSQL init process complete; ready for start up.
+postgres-1  | 
+api-1       | INFO:     Uvicorn running on http://container-ip:8000 (Press CTRL+C to quit)
+postgres-1  | 2026-12-03 13:03:55.809 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+api-1       | INFO:     container-ip:42958 - "GET /healthz HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/programs HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/programs/4e6e026d-3004-4538-9f2a-3c2f54cbb867/episodes HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/stub/wechat/subscribers HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/chapters HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/audio HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "GET /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/audio HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/guests HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "PATCH /api/v1/podcasts/licenses/bf459200-e0a8-48b3-8762-9132c60267e4 HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "PATCH /api/v1/podcasts/licenses/cb34c774-e7c3-48b9-ba0e-4b1d6634b496 HTTP/1.1" 200 OK
+postgres-1  | 2026-12-03 13:03:55.809 UTC [1] LOG:  listening on IPv4 address "container-ip", port 5432
+postgres-1  | 2026-12-03 13:03:55.809 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1  | 2026-12-03 13:03:55.810 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-12-03 13:03:55.812 UTC [57] LOG:  database system was shut down at 2026-12-03 13:03:55 UTC
+postgres-1  | 2026-12-03 13:03:55.817 UTC [1] LOG:  database system is ready to accept connections
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/flags/import HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "PATCH /api/v1/podcasts/flags/3442b919-995c-4c2b-9d14-f98df215a230 HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "PATCH /api/v1/podcasts/flags/5bb3bb7e-455e-4722-8e55-4b7b65fda46d HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "PATCH /api/v1/podcasts/flags/594e62c8-9b2b-4d7c-82e3-cbe678cf5fce HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "GET /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/flags HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/submit-review HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/submit-review HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/staff-approve HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "GET /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/licenses HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/publish HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "GET /feed/founder-salon-e2e.xml HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/stub/wechat/subscribers HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "GET /api/v1/podcasts/stub/wechat/messages HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/listen-events HTTP/1.1" 202 Accepted
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/listen-events HTTP/1.1" 202 Accepted
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/listen-events HTTP/1.1" 202 Accepted
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/metrics/rollup HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "GET /api/v1/podcasts/dashboard?program_id=4e6e026d-3004-4538-9f2a-3c2f54cbb867&date=2026-11-20 HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/licenses/bf459200-e0a8-48b3-8762-9132c60267e4/revoke HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "GET /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "GET /feed/founder-salon-e2e.xml HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "GET /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/distributions HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/6176f5e8-6195-469a-8db2-cb4823656c6c/publish HTTP/1.1" 422 Unprocessable Entity
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/programs HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/programs/28431853-ecb3-4be8-a538-35f60722415c/episodes HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/037a8059-3b68-4fd5-8235-4333a1e160f7/chapters HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/037a8059-3b68-4fd5-8235-4333a1e160f7/audio HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/037a8059-3b68-4fd5-8235-4333a1e160f7/guests HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "PATCH /api/v1/podcasts/licenses/77efe899-6116-4312-82fe-ade0e6335e85 HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "PATCH /api/v1/podcasts/licenses/729e7c45-42f3-4165-9dda-a0afec6df19b HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/037a8059-3b68-4fd5-8235-4333a1e160f7/submit-review HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/037a8059-3b68-4fd5-8235-4333a1e160f7/staff-approve HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/037a8059-3b68-4fd5-8235-4333a1e160f7/publish HTTP/1.1" 401 Unauthorized
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/037a8059-3b68-4fd5-8235-4333a1e160f7/publish HTTP/1.1" 403 Forbidden
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/037a8059-3b68-4fd5-8235-4333a1e160f7/publish HTTP/1.1" 422 Unprocessable Entity
+api-1       | INFO:     container-ip:36352 - "GET /api/v1/podcasts/episodes/037a8059-3b68-4fd5-8235-4333a1e160f7 HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/programs HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/programs/c7909b03-dfe6-4b42-94c3-fef7422e01fe/episodes HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/a948886b-6378-466f-8b28-eb85abcec6df/chapters HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/a948886b-6378-466f-8b28-eb85abcec6df/audio HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:42964 - "GET /healthz HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/a948886b-6378-466f-8b28-eb85abcec6df/guests HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "PATCH /api/v1/podcasts/licenses/eefba57a-dca1-4147-9d0c-14070063c6f6 HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "PATCH /api/v1/podcasts/licenses/a9dc8f68-50fa-4861-8c0a-ba53a4733ee8 HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/a948886b-6378-466f-8b28-eb85abcec6df/flags/import HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/a948886b-6378-466f-8b28-eb85abcec6df/submit-review HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/a948886b-6378-466f-8b28-eb85abcec6df/staff-approve HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/a948886b-6378-466f-8b28-eb85abcec6df/publish HTTP/1.1" 422 Unprocessable Entity
+api-1       | INFO:     container-ip:36352 - "GET /api/v1/podcasts/episodes/a948886b-6378-466f-8b28-eb85abcec6df/flags HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "PATCH /api/v1/podcasts/flags/45494add-0741-43eb-81f8-787a7eeef915 HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/a948886b-6378-466f-8b28-eb85abcec6df/publish HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/programs HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/programs/042db4a3-8e4a-4f63-8069-4c37a6cf74f7/episodes HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/episodes/2aeb6746-fe36-4d35-93c5-1b30be46f006/guests HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 410 Gone
+api-1       | INFO:     container-ip:36352 - "GET /api/v1/podcasts/episodes/2aeb6746-fe36-4d35-93c5-1b30be46f006/licenses HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36352 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK

@@ -1,0 +1,7 @@
+== image reference in compose ==
+    image: bitnamilegacy/minio@sha256:451fe6858cb7-redacted
+== repo digest actually pulled ==
+resolved_ref=bitnamilegacy/minio@sha256:451fe6858cb7-redacted
+bitnamilegacy/minio@sha256:451fe6858cb7-redacted
+== manifest list holds more than one architecture ==
+2

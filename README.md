@@ -151,7 +151,7 @@ schema 整个 DROP 掉，不污染库里的其他对象。
 - 本地无容器时用 SQLite 跑，PostgreSQL 专有行为（并发、序列）不在该路径覆盖范围内，
   这部分由 compose 环境与 CI 覆盖。
 - **compose 链路不在开发机上跑**：开发机没有 docker / podman / nerdctl，wsl 也没有发行版，
-  所以 compose 交给 CI 的 ubuntu-latest 真跑。最近一次通过的运行（16 个用例全过、作业 60 秒、
-  MinIO 健康且桶里确有对象）是运行号 47102858035，现场文件与报告在
-  `docs/checks/ci-run-47102858035/`，详见 `docs/REPORT.md` 第五节。本机另给了 SQLite 与
+  所以 compose 交给 CI 的 ubuntu-latest 真跑。最近一次通过的运行（16 个用例全过、作业 47 秒、
+  MinIO 健康且桶里确有对象、镜像按 sha256 摘要拉取）是运行号 47111749638（提交 f427088），
+  现场文件与报告在 `docs/checks/ci-run-47111749638/`，详见 `docs/REPORT.md` 第五节。本机另给了 SQLite 与
   真实 PostgreSQL 16 两条等价路径的完整通过记录。

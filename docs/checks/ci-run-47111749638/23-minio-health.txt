@@ -1,0 +1,10 @@
+== mc ready local (inside the minio container) ==
+The cluster 'local' is ready
+
+== health endpoint seen from the api container ==
+status 200
+
+== bucket head via boto3 from the api container ==
+bucket podcast-media status 200
+
+== mc ls of the media bucket ==

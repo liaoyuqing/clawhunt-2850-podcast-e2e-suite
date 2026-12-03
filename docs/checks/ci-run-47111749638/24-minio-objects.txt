@@ -1,0 +1,7 @@
+== mc ls -r of the media bucket after the suite ==
+[2026-12-03 13:04:08 UTC]  64KiB STANDARD podcasts/28431853-ecb3-4be8-a538-35f60722415c/037a8059-3b68-4fd5-8235-4333a1e160f7/master.mp3
+[2026-12-03 13:04:07 UTC]  64KiB STANDARD podcasts/4e6e026d-3004-4538-9f2a-3c2f54cbb867/6176f5e8-6195-469a-8db2-cb4823656c6c/master.mp3
+[2026-12-03 13:04:08 UTC]  64KiB STANDARD podcasts/c7909b03-dfe6-4b42-94c3-fef7422e01fe/a948886b-6378-466f-8b28-eb85abcec6df/master.mp3
+
+== bucket disk usage ==
+192KiB	3 objects	podcast-media

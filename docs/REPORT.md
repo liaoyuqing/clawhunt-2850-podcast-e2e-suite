@@ -160,20 +160,21 @@ CI 的「Object store image digest」步骤把实际拉到的 `RepoDigests` 打�
 本机没有容器运行时，所以把 compose 交给 GitHub Actions 的 ubuntu-latest 真跑，
 运行记录与产出的原始文件都入库，可离线核对。
 
-- 运行页：https://github.com/liaoyuqing/clawhunt-2850-podcast-e2e-suite/actions/runs/47102858035
-- 运行号：47102858035，事件 push，提交 c30e6f6，第 1 次尝试
+- 运行页：https://github.com/liaoyuqing/clawhunt-2850-podcast-e2e-suite/actions/runs/47111749638
+- 运行号：47111749638，事件 push，提交 f427088，第 1 次尝试
 - 结论：**success**，作业 `compose-e2e` 的 15 个步骤全部 success
-- 起止：作业 12:09:35Z → 12:10:35Z，合计 **60 秒**；整条 run 12:09:32Z → 12:10:36Z，**64 秒**
+- 起止：作业 13:03:26Z → 13:04:13Z，合计 **47 秒**；整条 run 13:03:23Z → 13:04:13Z，**50 秒**
 
 各步骤耗时（取自 `05-job-steps.txt`，单位秒）：
 
 | 步骤 | 耗时 | 结论 |
 | --- | --- | --- |
-| 工具链版本 | 4.0 | success |
-| 拉镜像（三次服务） | 5.0 | success |
-| 构建镜像 | 29.0 | success |
-| 起栈等健康 | 11.0 | success |
-| 栈状态 / 库版本 / MinIO 体检 | 0 / 0 / 1.0 | success |
+| 工具链版本 | 1.0 | success |
+| 拉镜像（三个服务） | 3.0 | success |
+| 打印对象存储镜像摘要 | 1.0 | success |
+| 构建镜像 | 20.0 | success |
+| 起栈等健康 | 10.0 | success |
+| 栈状态 / 库版本 / MinIO 体检 | 0 / 0 / 2.0 | success |
 | 跑 16 个用例 | 4.0 | success |
 | 导出桶内容 / 收报告 / 服务日志 | 0 / 0 / 0 | success |
 | 上传证据 / 销毁 | 1.0 / 1.0 | success |
@@ -183,8 +184,8 @@ CI 的「Object store image digest」步骤把实际拉到的 `RepoDigests` 打�
 ```
 suite_exit_code=0
 suite_duration_sec=4
-suite_started_at=2026-12-03T12:10:27Z
-suite_finished_at=2026-12-03T12:10:31Z
+suite_started_at=2026-12-03T13:04:05Z
+suite_finished_at=2026-12-03T13:04:09Z
 ```
 
 容器里跑的确实是 PostgreSQL 16，不是退化路径：
@@ -197,11 +198,11 @@ $ docker compose exec -T postgres psql -U podcast -d podcast -c "select version(
 四个容器都健康，MinIO 也在里面：
 
 ```
-NAME                     IMAGE                          SERVICE    STATUS
-podcast-e2e-api-1        podcast-e2e-api                api        Up 5 seconds (healthy)
-podcast-e2e-minio-1      bitnamilegacy/minio:latest      minio      Up 9 seconds (healthy)
-podcast-e2e-postgres-1   postgres:16-alpine             postgres   Up 9 seconds (healthy)
-podcast-e2e-redis-1      redis:7-alpine                 redis      Up 9 seconds (healthy)
+NAME                     IMAGE                                                SERVICE    STATUS
+podcast-e2e-api-1        podcast-e2e-api                                      api        Up 5 seconds (healthy)
+podcast-e2e-minio-1      bitnamilegacy/minio@sha256:451fe6858cb7-redacted     minio      Up 9 seconds (healthy)
+podcast-e2e-postgres-1   postgres:16-alpine                                   postgres   Up 9 seconds (healthy)
+podcast-e2e-redis-1      redis:7-alpine                                       redis      Up 9 seconds (healthy)
 ```
 
 MinIO 体检四连（`23-minio-health.txt` 原文）：
@@ -221,15 +222,36 @@ bucket podcast-media status 200
 
 ```
 == mc ls -r of the media bucket after the suite ==
-[2026-12-03 12:10:30 UTC]  64KiB STANDARD podcasts/81c46e77-5d8b-4356-be9c-c06131596e88/094dea08-fbf9-4445-a485-c200022ffb6b/master.mp3
-[2026-12-03 12:10:30 UTC]  64KiB STANDARD podcasts/b4d4dc01-ec8d-4826-96be-aec11f74587b/872aba13-71ea-4efd-92ab-b6af00b48798/master.mp3
-[2026-12-03 12:10:29 UTC]  64KiB STANDARD podcasts/e8772ad9-6ecf-449b-a2da-92575b399895/51f9153d-8275-47d7-9825-e3ae6db2b46e/master.mp3
+[2026-12-03 13:04:08 UTC]  64KiB STANDARD podcasts/28431853-ecb3-4be8-a538-35f60722415c/037a8059-3b68-4fd5-8235-4333a1e160f7/master.mp3
+[2026-12-03 13:04:07 UTC]  64KiB STANDARD podcasts/4e6e026d-3004-4538-9f2a-3c2f54cbb867/6176f5e8-6195-469a-8db2-cb4823656c6c/master.mp3
+[2026-12-03 13:04:08 UTC]  64KiB STANDARD podcasts/c7909b03-dfe6-4b42-94c3-fef7422e01fe/a948886b-6378-466f-8b28-eb85abcec6df/master.mp3
 
 == bucket disk usage ==
 192KiB	3 objects	podcast-media
 ```
 
-容器内的 16 个用例全过（完整见 `docs/checks/ci-run-47102858035/30-pytest.log`）：
+镜像钉版是不是真的生效，由「对象存储镜像摘要」这一步当场自证（`05-minio-digest.txt` 原文）：
+
+```
+== image reference in compose ==
+    image: bitnamilegacy/minio@sha256:451fe6858cb7-redacted
+== repo digest actually pulled ==
+resolved_ref=bitnamilegacy/minio@sha256:451fe6858cb7-redacted
+bitnamilegacy/minio@sha256:451fe6858cb7-redacted
+== manifest list holds more than one architecture ==
+2
+```
+
+三行同一个摘要，说明「compose 里写的引用」与「本机实际拉到的镜像」是同一个对象，不是被 tag 漂移盖过去的；
+`compose ps` 的 IMAGE 列也显示 `bitnamilegacy/minio@sha256:…` 而不是 `:latest`。
+
+这一步第一版是失败的，记录在这里以免后人重踩：最初写成 `docker image inspect --format "{{index .RepoDigests 0}}" bitnamilegacy/minio`，
+按名字查本地镜像，CI 直接报 `Error response from daemon: No such image: bitnamilegacy/minio:latest`——
+因为按摘要拉取的镜像在本地库里没有 `:tag`，只有摘要形式的引用。改成先用
+`docker compose config --images` 取出解析后的完整引用（带摘要），再用它去 `docker image inspect`，通过。
+那次失败运行是 47110173148（artifact 已存档，见下方运行列表），修好后重跑即本条运行。
+
+容器内的 16 个用例全过（完整见 `docs/checks/ci-run-47111749638/30-pytest.log`）：
 
 ```
 [STEP 9] feed item present, validate_feed.py exit=0
@@ -242,18 +264,19 @@ bucket podcast-media status 200
 [NEG 3] expired token -> 410 TOKEN_EXPIRED; valid token still confirms
 items=1 checks=19 errors=0
 RESULT: PASS
-============================== 16 passed in 2.15s ==============================
+============================== 16 passed in 2.50s ==============================
 ```
 
 JUnit 汇总：`errors="0" failures="0" skipped="0" tests="16"`（`docs/checks/ci-junit.xml`）。
 
-入库的 CI 现场文件（`docs/checks/ci-run-47102858035/`）：
+入库的 CI 现场文件（`docs/checks/ci-run-47111749638/`）：
 
 | 文件 | 内容 |
 | --- | --- |
 | `00-docker-version.txt` | CI 机器上的 docker 与 compose 版本 |
 | `05-job-steps.txt` | 作业每个步骤的起止时间、耗时与结论 |
 | `05-pull.log` | 三个服务镜像的拉取过程 |
+| `05-minio-digest.txt` | compose 里的镜像引用与实际拉到的 `RepoDigests` 逐字对照 |
 | `10-build.log` | 被测镜像构建全过程（含 `pip install` 与导出耗时） |
 | `20-up.log` / `21-ps.txt` | 起栈输出与四个容器的健康状态 |
 | `22-postgres-version.txt` | 容器内 select version() |
@@ -265,11 +288,13 @@ JUnit 汇总：`errors="0" failures="0" skipped="0" tests="16"`（`docs/checks/c
 
 另附 `docs/checks/ci-report.html`（容器内生成的 HTML 报告）与 `docs/checks/ci-junit.xml`。
 这些文件是 artifact 的副本，入库前做了脱敏：容器网段地址统一替换为 `container-ip`，
-长摘要统一截短为前 7 位加 `-redacted`；未脱敏的原始 artifact 仍可在上面那条运行记录的
+提交号类 40 位十六进制截短为前 7 位加 `-redacted`，镜像摘要类 64 位截短为前 12 位加 `-redacted`
+（因此 `05-minio-digest.txt` 里三行都显示成同一个 `451fe6858cb7-redacted`，完整值在 `docker-compose.yml` 里）；未脱敏的原始 artifact 仍可在上面那条运行记录的
 Artifacts 区下载，二者内容一致、仅上述字段不同。
 
-同一条工作流此前还有几次运行，一并留在库里：`docs/checks/ci-run-47101878694/`（MinIO 镜像探测，
-记录了官方 registry 全部失败的过程）、`docs/checks/ci-run-47089199913/`（对象存储走本地卷的那版，
+同一条工作流此前还有几次运行，一并留在库里：`docs/checks/ci-run-47102858035/`（钉版之前的成功运行，镜像还是 `:latest`）、
+`docs/checks/ci-run-47110173148/`（第一次加摘要步骤的运行，`docker image inspect` 按名字查不到镜像而失败）、
+`docs/checks/ci-run-47101878694/`（MinIO 镜像探测，记录了官方 registry 全部失败的过程）、`docs/checks/ci-run-47089199913/`（对象存储走本地卷的那版，
 16 个用例同样全过）与 `docs/checks/ci-run-47082798163/`（最早一次，用例还是 17 个的旧配比）。
 ## 六、覆盖矩阵
 
