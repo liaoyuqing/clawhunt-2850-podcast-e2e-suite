@@ -1,0 +1,240 @@
+ Image podcast-e2e-api Building 
+ Image podcast-e2e-tests Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.14kB done
+#1 DONE 0.0s
+
+#2 [tests internal] load build definition from Dockerfile
+#2 transferring dockerfile: 407B 0.0s done
+#2 DONE 0.0s
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [api internal] load metadata for docker.io/library/python:3.11-slim
+#4 DONE 0.4s
+
+#5 [api internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [api internal] load build context
+#6 transferring context: 130.63kB 0.0s done
+#6 DONE 0.0s
+
+#7 [tests 1/9] FROM docker.io/library/python:3.11-slim@sha256:7032841-redacted
+#7 resolve docker.io/library/python:3.11-slim@sha256:7032841-redacted 0.0s done
+#7 sha256:7cb68d3-redacted 248B / 248B 0.0s done
+#7 sha256:ac4f3e5-redacted 1.29MB / 1.29MB 0.0s done
+#7 sha256:ac4f3e5-redacted 1.29MB / 1.29MB 0.0s done
+#7 sha256:03bf319-redacted 14.47MB / 14.47MB 0.1s done
+#7 sha256:40748ad-redacted 29.84MB / 29.84MB 0.2s
+#7 sha256:40748ad-redacted 29.84MB / 29.84MB 0.2s done
+#7 extracting sha256:40748ad-redacted
+#7 extracting sha256:40748ad-redacted 0.7s done
+#7 extracting sha256:40748ad-redacted 0.7s done
+#7 extracting sha256:ac4f3e5-redacted 0.1s done
+#7 extracting sha256:03bf319-redacted
+#7 extracting sha256:03bf319-redacted 0.4s done
+#7 extracting sha256:03bf319-redacted 0.4s done
+#7 extracting sha256:7cb68d3-redacted done
+#7 DONE 1.4s
+
+#8 [api 2/9] WORKDIR /srv
+#8 DONE 0.3s
+
+#9 [api 3/9] COPY requirements.txt ./
+#9 DONE 0.0s
+
+#10 [tests 4/9] RUN pip install --no-cache-dir -r requirements.txt
+#10 1.493 Collecting fastapi==0.115.6 (from -r requirements.txt (line 1))
+#10 1.511   Downloading fastapi-0.115.6-py3-none-any.whl.metadata (27 kB)
+#10 1.554 Collecting uvicorn==0.34.0 (from -r requirements.txt (line 2))
+#10 1.557   Downloading uvicorn-0.34.0-py3-none-any.whl.metadata (6.5 kB)
+#10 1.981 Collecting SQLAlchemy==2.0.36 (from -r requirements.txt (line 3))
+#10 1.984   Downloading SQLAlchemy-2.0.36-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.7 kB)
+#10 2.025 Collecting alembic==1.14.0 (from -r requirements.txt (line 4))
+#10 2.029   Downloading alembic-1.14.0-py3-none-any.whl.metadata (7.4 kB)
+#10 2.056 Collecting psycopg==3.2.3 (from psycopg[binary]==3.2.3->-r requirements.txt (line 5))
+#10 2.059   Downloading psycopg-3.2.3-py3-none-any.whl.metadata (4.3 kB)
+#10 2.081 Collecting python-multipart<0.1,>=0.0.20 (from -r requirements.txt (line 6))
+#10 2.084   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+#10 2.138 Collecting redis<9,>=5.0 (from -r requirements.txt (line 7))
+#10 2.141   Downloading redis-8.2.0-py3-none-any.whl.metadata (18 kB)
+#10 2.723 Collecting boto3<2,>=1.34 (from -r requirements.txt (line 8))
+#10 2.726   Downloading boto3-1.44.18-py3-none-any.whl.metadata (7.6 kB)
+#10 2.755 Collecting httpx==0.27.2 (from -r requirements.txt (line 9))
+#10 2.758   Downloading httpx-0.27.2-py3-none-any.whl.metadata (7.1 kB)
+#10 2.816 Collecting pytest==8.3.4 (from -r requirements.txt (line 10))
+#10 2.819   Downloading pytest-8.3.4-py3-none-any.whl.metadata (7.5 kB)
+#10 2.841 Collecting pytest-html==4.2.0 (from -r requirements.txt (line 11))
+#10 2.844   Downloading pytest_html-4.2.0-py3-none-any.whl.metadata (4.0 kB)
+#10 2.906 Collecting starlette<0.42.0,>=0.40.0 (from fastapi==0.115.6->-r requirements.txt (line 1))
+#10 2.909   Downloading starlette-0.41.3-py3-none-any.whl.metadata (6.0 kB)
+#10 3.104 Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi==0.115.6->-r requirements.txt (line 1))
+#10 3.107   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#10 3.110      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 264.6 MB/s eta 0:00:00
+#10 3.138 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.6->-r requirements.txt (line 1))
+#10 3.141   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#10 3.174 Collecting click>=7.0 (from uvicorn==0.34.0->-r requirements.txt (line 2))
+#10 3.177   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#10 3.190 Collecting h11>=0.8 (from uvicorn==0.34.0->-r requirements.txt (line 2))
+#10 3.192   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#10 3.447 Collecting greenlet!=0.4.17 (from SQLAlchemy==2.0.36->-r requirements.txt (line 3))
+#10 3.450   Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#10 3.510 Collecting Mako (from alembic==1.14.0->-r requirements.txt (line 4))
+#10 3.513   Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+#10 3.569 Collecting anyio (from httpx==0.27.2->-r requirements.txt (line 9))
+#10 3.572   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#10 3.599 Collecting certifi (from httpx==0.27.2->-r requirements.txt (line 9))
+#10 3.602   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#10 3.628 Collecting httpcore==1.* (from httpx==0.27.2->-r requirements.txt (line 9))
+#10 3.631   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#10 3.650 Collecting idna (from httpx==0.27.2->-r requirements.txt (line 9))
+#10 3.653   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#10 3.666 Collecting sniffio (from httpx==0.27.2->-r requirements.txt (line 9))
+#10 3.669   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+#10 3.690 Collecting iniconfig (from pytest==8.3.4->-r requirements.txt (line 10))
+#10 3.693   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#10 3.696 Requirement already satisfied: packaging in /usr/local/lib/python3.11/site-packages (from pytest==8.3.4->-r requirements.txt (line 10)) (26.4)
+#10 3.714 Collecting pluggy<2,>=1.5 (from pytest==8.3.4->-r requirements.txt (line 10))
+#10 3.716   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#10 3.753 Collecting jinja2>=3 (from pytest-html==4.2.0->-r requirements.txt (line 11))
+#10 3.757   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#10 3.773 Collecting pytest-metadata>=2 (from pytest-html==4.2.0->-r requirements.txt (line 11))
+#10 3.776   Downloading pytest_metadata-3.1.1-py3-none-any.whl.metadata (8.6 kB)
+#10 4.090 Collecting psycopg-binary==3.2.3 (from psycopg[binary]==3.2.3->-r requirements.txt (line 5))
+#10 4.093   Downloading psycopg_binary-3.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.8 kB)
+#10 4.773 Collecting botocore<1.45.0,>=1.44.18 (from boto3<2,>=1.34->-r requirements.txt (line 8))
+#10 4.776   Downloading botocore-1.44.18-py3-none-any.whl.metadata (5.6 kB)
+#10 4.791 Collecting jmespath<2.0.0,>=0.7.1 (from boto3<2,>=1.34->-r requirements.txt (line 8))
+#10 4.794   Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+#10 4.818 Collecting s3transfer<0.20.0,>=0.19.0 (from boto3<2,>=1.34->-r requirements.txt (line 8))
+#10 4.821   Downloading s3transfer-0.19.3-py3-none-any.whl.metadata (1.7 kB)
+#10 4.846 Collecting python-dateutil<3.0.0,>=2.1 (from botocore<1.45.0,>=1.44.18->boto3<2,>=1.34->-r requirements.txt (line 8))
+#10 4.850   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#10 4.898 Collecting urllib3!=2.2.0,<3,>=1.25.4 (from botocore<1.45.0,>=1.44.18->boto3<2,>=1.34->-r requirements.txt (line 8))
+#10 4.901   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#10 4.979 Collecting MarkupSafe>=2.0 (from jinja2>=3->pytest-html==4.2.0->-r requirements.txt (line 11))
+#10 4.982   Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#10 5.009 Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r requirements.txt (line 1))
+#10 5.012   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#10 5.921 Collecting pydantic-core==2.50.5 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r requirements.txt (line 1))
+#10 5.924   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#10 5.942 Collecting typing-inspection>=0.4.4 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r requirements.txt (line 1))
+#10 5.945   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#10 6.190 Collecting six>=1.5 (from python-dateutil<3.0.0,>=2.1->botocore<1.45.0,>=1.44.18->boto3<2,>=1.34->-r requirements.txt (line 8))
+#10 6.193   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#10 6.225 Downloading fastapi-0.115.6-py3-none-any.whl (94 kB)
+#10 6.227    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.8/94.8 kB 283.9 MB/s eta 0:00:00
+#10 6.230 Downloading uvicorn-0.34.0-py3-none-any.whl (62 kB)
+#10 6.232    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.3/62.3 kB 300.7 MB/s eta 0:00:00
+#10 6.235 Downloading SQLAlchemy-2.0.36-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.2 MB)
+#10 6.249    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 269.0 MB/s eta 0:00:00
+#10 6.251 Downloading alembic-1.14.0-py3-none-any.whl (233 kB)
+#10 6.254    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 233.5/233.5 kB 305.7 MB/s eta 0:00:00
+#10 6.257 Downloading psycopg-3.2.3-py3-none-any.whl (197 kB)
+#10 6.259    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 197.9/197.9 kB 342.7 MB/s eta 0:00:00
+#10 6.262 Downloading httpx-0.27.2-py3-none-any.whl (76 kB)
+#10 6.264    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 76.4/76.4 kB 304.7 MB/s eta 0:00:00
+#10 6.267 Downloading pytest-8.3.4-py3-none-any.whl (343 kB)
+#10 6.270    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.1/343.1 kB 343.5 MB/s eta 0:00:00
+#10 6.273 Downloading pytest_html-4.2.0-py3-none-any.whl (23 kB)
+#10 6.275 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#10 6.277    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 281.8 MB/s eta 0:00:00
+#10 6.282 Downloading psycopg_binary-3.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.2 MB)
+#10 6.297    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 340.7 MB/s eta 0:00:00
+#10 6.300 Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+#10 6.302 Downloading redis-8.2.0-py3-none-any.whl (732 kB)
+#10 6.306    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 732.9/732.9 kB 326.5 MB/s eta 0:00:00
+#10 6.310 Downloading boto3-1.44.18-py3-none-any.whl (140 kB)
+#10 6.312    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.6/140.6 kB 335.6 MB/s eta 0:00:00
+#10 6.315 Downloading botocore-1.44.18-py3-none-any.whl (17.5 MB)
+#10 6.369    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.5/17.5 MB 366.6 MB/s eta 0:00:00
+#10 6.373 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#10 6.375    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 329.8 MB/s eta 0:00:00
+#10 6.379 Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (624 kB)
+#10 6.382    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 624.4/624.4 kB 336.5 MB/s eta 0:00:00
+#10 6.385 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#10 6.388 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#10 6.390    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 337.4 MB/s eta 0:00:00
+#10 6.393 Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
+#10 6.396 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#10 6.399 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#10 6.403    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 244.8 MB/s eta 0:00:00
+#10 6.406 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#10 6.414    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 347.5 MB/s eta 0:00:00
+#10 6.417 Downloading pytest_metadata-3.1.1-py3-none-any.whl (11 kB)
+#10 6.420 Downloading s3transfer-0.19.3-py3-none-any.whl (90 kB)
+#10 6.422    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.3/90.3 kB 266.6 MB/s eta 0:00:00
+#10 6.425 Downloading starlette-0.41.3-py3-none-any.whl (73 kB)
+#10 6.426    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.2/73.2 kB 310.5 MB/s eta 0:00:00
+#10 6.429 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#10 6.432    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 319.1 MB/s eta 0:00:00
+#10 6.435 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#10 6.437    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 283.1 MB/s eta 0:00:00
+#10 6.439 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#10 6.441    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 263.8 MB/s eta 0:00:00
+#10 6.457 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#10 6.460    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 325.2 MB/s eta 0:00:00
+#10 6.462 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#10 6.465 Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+#10 6.467    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 265.2 MB/s eta 0:00:00
+#10 6.469 Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+#10 6.472 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#10 6.475 Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#10 6.477 Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#10 6.480    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 229.9/229.9 kB 324.5 MB/s eta 0:00:00
+#10 6.483 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#10 6.485 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#10 6.487    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 342.1 MB/s eta 0:00:00
+#10 6.491 Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#10 6.749 Installing collected packages: urllib3, typing-extensions, sniffio, six, redis, python-multipart, psycopg-binary, pluggy, MarkupSafe, jmespath, iniconfig, idna, h11, greenlet, click, certifi, annotated-types, uvicorn, typing-inspection, SQLAlchemy, python-dateutil, pytest, pydantic-core, psycopg, Mako, jinja2, httpcore, anyio, starlette, pytest-metadata, pydantic, httpx, botocore, alembic, s3transfer, pytest-html, fastapi, boto3
+#10 10.57 Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 SQLAlchemy-2.0.36 alembic-1.14.0 annotated-types-0.8.0 anyio-4.16.0 boto3-1.44.18 botocore-1.44.18 certifi-2026.11.20 click-8.5.1 fastapi-0.115.6 greenlet-3.5.6 h11-0.16.0 httpcore-1.0.9 httpx-0.27.2 idna-3.20 iniconfig-2.3.1 jinja2-3.1.6 jmespath-1.1.0 pluggy-1.7.0 psycopg-3.2.3 psycopg-binary-3.2.3 pydantic-2.14.4 pydantic-core-2.50.5 pytest-8.3.4 pytest-html-4.2.0 pytest-metadata-3.1.1 python-dateutil-2.9.0.post0 python-multipart-0.0.34 redis-8.2.0 s3transfer-0.19.3 six-1.17.0 sniffio-1.3.1 starlette-0.41.3 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.0 uvicorn-0.34.0
+#10 10.57 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#10 DONE 11.5s
+
+#11 [api 5/9] COPY alembic.ini pytest.ini ./
+#11 DONE 0.1s
+
+#12 [tests 6/9] COPY app ./app
+#12 DONE 0.0s
+
+#13 [api 7/9] COPY migrations ./migrations
+#13 DONE 0.0s
+
+#14 [tests 8/9] COPY tests ./tests
+#14 DONE 0.0s
+
+#15 [tests 9/9] COPY tools ./tools
+#15 DONE 0.0s
+
+#16 [api] exporting to image
+#16 exporting layers
+#16 exporting layers 3.4s done
+#16 exporting manifest sha256:209aabf-redacted done
+#16 exporting config sha256:dce9db6-redacted done
+#16 exporting attestation manifest sha256:57cf9ff-redacted 0.0s done
+#16 exporting manifest list sha256:57d8757-redacted done
+#16 naming to docker.io/library/podcast-e2e-api:latest done
+#16 unpacking to docker.io/library/podcast-e2e-api:latest
+#16 unpacking to docker.io/library/podcast-e2e-api:latest 1.5s done
+#16 DONE 5.0s
+
+#17 [tests] exporting to image
+#17 exporting layers 3.4s done
+#17 exporting manifest sha256:f371797-redacted done
+#17 exporting config sha256:a164a7c-redacted done
+#17 exporting attestation manifest sha256:58067fc-redacted 0.0s done
+#17 exporting manifest list sha256:5789f48-redacted done
+#17 naming to docker.io/library/podcast-e2e-tests:latest done
+#17 unpacking to docker.io/library/podcast-e2e-tests:latest 1.5s done
+#17 DONE 5.0s
+
+#18 [tests] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#19 [api] resolving provenance for metadata file
+#19 DONE 0.0s
+ Image podcast-e2e-api Built 
+ Image podcast-e2e-tests Built 

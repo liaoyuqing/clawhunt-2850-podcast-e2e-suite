@@ -1,0 +1,18 @@
+job compose-e2e (f9e04ff)
+run 47089199913
+
+stepname                              start(UTC)              end(UTC)                conclusion
+1  Set up job                       2026-12-03T10:45:23Z   2026-12-03T10:45:24Z   success
+2  Run actions/checkout@v4          2026-12-03T10:45:24Z   2026-12-03T10:45:25Z   success
+3  Toolchain versions               2026-12-03T10:45:25Z   2026-12-03T10:45:26Z   success
+4  Build images                     2026-12-03T10:45:26Z   2026-12-03T10:45:48Z   success
+5  Start stack                      2026-12-03T10:45:48Z   2026-12-03T10:46:01Z   success
+6  Stack status                     2026-12-03T10:46:01Z   2026-12-03T10:46:01Z   success
+7  Database version                 2026-12-03T10:46:01Z   2026-12-03T10:46:01Z   success
+8  Run e2e suite                    2026-12-03T10:46:01Z   2026-12-03T10:46:05Z   success
+9  Collected reports                2026-12-03T10:46:05Z   2026-12-03T10:46:05Z   success
+10 Service logs                     2026-12-03T10:46:05Z   2026-12-03T10:46:05Z   success
+11 Upload evidence                  2026-12-03T10:46:05Z   2026-12-03T10:46:06Z   success
+12 Teardown                         2026-12-03T10:46:06Z   2026-12-03T10:46:07Z   success
+24 Post Run actions/checkout@v4     2026-12-03T10:46:07Z   2026-12-03T10:46:07Z   success
+25 Complete job                     2026-12-03T10:46:07Z   2026-12-03T10:46:07Z   success

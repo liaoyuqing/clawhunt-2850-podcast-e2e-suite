@@ -18,7 +18,7 @@ Server: Docker Engine - Community
   Experimental:     false
  containerd:
   Version:          v2.4.2
-  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+  GitCommit:        b7a25261-redacted
  runc:
   Version:          1.5.3
   GitCommit:        v1.5.3-0-g46365c62

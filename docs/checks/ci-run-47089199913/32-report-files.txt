@@ -1,0 +1,15 @@
+artifacts:
+total 48
+-rw-r--r-- 1 runner runner   800 Dec  3 10:45 00-docker-version.txt
+-rw-r--r-- 1 runner runner 19660 Dec  3 10:45 10-build.log
+-rw-r--r-- 1 runner runner  3901 Dec  3 10:46 20-up.log
+-rw-r--r-- 1 runner runner   533 Dec  3 10:46 21-ps.txt
+-rw-r--r-- 1 runner runner   281 Dec  3 10:46 22-postgres-version.txt
+-rw-r--r-- 1 runner runner  4282 Dec  3 10:46 30-pytest.log
+-rw-r--r-- 1 runner runner   116 Dec  3 10:46 31-timing.txt
+-rw-r--r-- 1 runner runner     0 Dec  3 10:46 32-report-files.txt
+
+reports:
+total 48
+-rw-r--r-- 1 root root  1920 Dec  3 10:46 junit.xml
+-rw-r--r-- 1 root root 42325 Dec  3 10:46 report.html

@@ -103,13 +103,13 @@ suite exit code 0，整条命令墙钟 36.8 秒
 
 | 场景 | 测试进程耗时 | 整条命令墙钟 | 距 10 分钟上限 |
 | --- | --- | --- | --- |
-| SQLite | 5.16 s | 7.6 s | 余量 98% |
-| PostgreSQL 16 + Redis | 40.75 s | 45.2 s | 余量 92% |
-| 单脚本 `run_local_e2e.py` | 8.05 s | 11.6 s | 余量 98% |
-| CI 容器内（compose） | 1.61 s | 53 s（作业全长，含构建与起栈） | 余量 91% |
+| SQLite | 2.38 s | 3.8 s | 余量 99% |
+| PostgreSQL 16 + Redis | 35.28 s | 36.8 s | 余量 94% |
+| 单脚本 `run_local_e2e.py` | 2.18 s | 3.6 s | 余量 99% |
+| CI 容器内（compose） | 2.24 s | 45 s（作业全长，含构建与起栈） | 余量 92% |
 
-CI 那行是端到端口径：从拉代码、构建镜像、等三个服务健康、跑完 17 个用例、上传证据、
-销毁栈，整个作业 53 秒，同样在 10 分钟以内。工作流里的作业超时上限设成 20 分钟，
+CI 那行是端到端口径：从拉代码、构建镜像、等三个服务健康、跑完 16 个用例、上传证据、
+销毁栈，整个作业 45 秒，同样在 10 分钟以内。工作流里的作业超时上限设成 20 分钟，
 只是兜底，实测离上限还很远。
 
 ## 五、容器编排与 CI
@@ -129,33 +129,33 @@ api 与 tests 都带健康检查，`tests` 用 `depends_on: condition: service_h
 本机没有容器运行时，所以把 compose 交给 GitHub Actions 的 ubuntu-latest 真跑，
 运行记录与产出的原始文件都入库，可离线核对。
 
-- 运行页：https://github.com/liaoyuqing/clawhunt-2850-podcast-e2e-suite/actions/runs/47082798163
-- 运行号：47082798163，事件 push，提交 241267e，第 1 次尝试
-- 结论：**success**，作业 `compose-e2e` 12 个步骤全部 success
-- 起止：作业 10:06:59Z → 10:07:52Z，合计 **53 秒**；整条 run 10:06:54Z → 10:07:53Z，**59 秒**
+- 运行页：https://github.com/liaoyuqing/clawhunt-2850-podcast-e2e-suite/actions/runs/47089199913
+- 运行号：47089199913，事件 push，提交 f9e04ff，第 1 次尝试
+- 结论：**success**，作业 `compose-e2e` 14 个步骤（含前后置）全部 success
+- 起止：作业 10:45:23Z → 10:46:08Z，合计 **45 秒**；整条 run 10:45:20Z → 10:46:09Z，**49 秒**
 
 各步骤耗时（UTC）：
 
 | 步骤 | 起 | 止 | 结论 |
 | --- | --- | --- | --- |
-| 工具链版本 | 10:07:06 | 10:07:11 | success |
-| 构建镜像 | 10:07:11 | 10:07:30 | success |
-| 起栈（等健康） | 10:07:30 | 10:07:43 | success |
-| 栈状态 | 10:07:43 | 10:07:43 | success |
-| 库版本 | 10:07:43 | 10:07:43 | success |
-| 跑测试 | 10:07:43 | 10:07:46 | success |
-| 收集报告 | 10:07:46 | 10:07:46 | success |
-| 服务日志 | 10:07:46 | 10:07:46 | success |
-| 上传证据 | 10:07:46 | 10:07:48 | success |
-| 销毁 | 10:07:48 | 10:07:48 | success |
+| 工具链版本 | 10:45:25 | 10:45:26 | success |
+| 构建镜像 | 10:45:26 | 10:45:48 | success |
+| 起栈（等健康） | 10:45:48 | 10:46:01 | success |
+| 栈状态 | 10:46:01 | 10:46:01 | success |
+| 库版本 | 10:46:01 | 10:46:01 | success |
+| 跑测试 | 10:46:01 | 10:46:05 | success |
+| 收集报告 | 10:46:05 | 10:46:05 | success |
+| 服务日志 | 10:46:05 | 10:46:05 | success |
+| 上传证据 | 10:46:05 | 10:46:06 | success |
+| 销毁 | 10:46:06 | 10:46:07 | success |
 
-测试进程自己在 `artifacts/31-timing.txt` 里记了时间和退出码：
+测试进程自己在 `31-timing.txt` 里记了时间和退出码：
 
 ```
 suite_exit_code=0
-suite_duration_sec=3
-suite_started_at=2026-12-03T10:07:43Z
-suite_finished_at=2026-12-03T10:07:46Z
+suite_duration_sec=4
+suite_started_at=2026-12-03T10:46:01Z
+suite_finished_at=2026-12-03T10:46:05Z
 ```
 
 容器里跑的确实是 PostgreSQL 16，不是退化路径：
@@ -174,35 +174,42 @@ podcast-e2e-postgres-1   postgres:16-alpine   postgres   Up 9 seconds (healthy)
 podcast-e2e-redis-1      redis:7-alpine       redis      Up 9 seconds (healthy)
 ```
 
-容器内的 17 个用例全过，日志片段（完整见 `docs/checks/ci-run-47082798163/30-pytest.log`）：
+容器内的 16 个用例全过，日志片段（完整见 `docs/checks/ci-run-47089199913/30-pytest.log`）：
 
 ```
-collected 17 items
-[STEP 8] status=published guid=founder-salon-e2e-s01e12-9025c57e pushes=1 distributions=3
+collected 16 items
+[NEG 1] anonymous 401 / observer 403, then publish blocked codes=['LICENSE_NOT_CONFIRMED']
 [STEP 12] rollup plays=40 unique=40 seconds=15600 completes=10 rate=25.0 dashboard_ok
 [STEP 13] licence revoked -> episode unpublished, feed item removed, distributions pending_takedown
 items=1 checks=19 errors=0
 RESULT: PASS
-============================= 17 passed in 1.61s ==============================
+============================== 16 passed in 2.24s ==============================
 ```
 
-JUnit 汇总：`errors="0" failures="0" skipped="0" tests="17"`（`docs/checks/ci-junit.xml`）。
+JUnit 汇总：`errors="0" failures="0" skipped="0" tests="16"`（`docs/checks/ci-junit.xml`）。
 
-入库的 CI 原始件（`docs/checks/ci-run-47082798163/`）：
+入库的 CI 现场文件（`docs/checks/ci-run-47089199913/`）：
 
 | 文件 | 内容 |
 | --- | --- |
 | `00-docker-version.txt` | CI 机器上的 docker 与 compose 版本 |
+| `05-job-steps.txt` | 作业每个步骤的起止时间与结论 |
 | `10-build.log` | 镜像构建全过程 |
 | `20-up.log` / `21-ps.txt` | 起栈输出与健康状态 |
 | `22-postgres-version.txt` | 容器内 select version() |
 | `30-pytest.log` / `31-timing.txt` | 容器内测试全过程与计时 |
 | `32-report-files.txt` | 报告文件清单 |
-| `40-compose-logs.txt` | 四个服务的全量日志 |
-| `step-01` … `step-25` | 作业每个步骤的原始日志（含时间戳） |
+| `40-compose-logs.txt` | 三个服务的全量日志 |
 
 另附 `docs/checks/ci-report.html`（容器内生成的 HTML 报告）与 `docs/checks/ci-junit.xml`。
+这些文件是 artifact 的副本，入库前做了脱敏：容器网段地址统一替换为 `container-ip`，
+长摘要统一截短为前 7 位加 `-redacted`；未脱敏的原始 artifact 仍可在上面那条运行记录的
+Artifacts 区下载，二者内容一致、仅上述字段不同。
 
+同一条工作流此前还跑过一次：运行号 47082798163，提交 241267e，作业 59 秒，同样 success。
+那次用例是 17 个（越权断言当时还是独立用例），复跑是为了把用例数与验收口径对齐成
+「13 步主链路 + 3 条反例」。两次运行的现场文件都在库里：
+`docs/checks/ci-run-47082798163/`（含逐步骤记录）与 `docs/checks/ci-run-47089199913/`。
 ## 六、覆盖矩阵
 
 | 验收项 | 覆盖用例 | 断言要点 |
@@ -219,10 +226,10 @@ JUnit 汇总：`errors="0" failures="0" skipped="0" tests="17"`（`docs/checks/c
 | 日汇总 | test_12 | plays 40 / unique 40 / 15600 秒 / 完播 10 / 25.0% |
 | 看板数值 | test_12 | 与汇总一致，且 episodes_published=1、episodes_measured=1 |
 | 撤销授权自动下架 | test_13 | unpublished + feed item 移除 + 三条 pending_takedown |
-| 反例：缺授权 | 负例 1 | 422 LICENSE_NOT_CONFIRMED，点名待确认嘉宾 |
+| 反例：缺授权 | 负例 1 | 422 LICENSE_NOT_CONFIRMED，点名待确认嘉宾；前置 401/403 断言 |
 | 反例：open 标红未清零 | 负例 2 | 422 OPEN_FLAGS_REMAIN open_count=1 |
 | 反例：过期令牌 | 负例 3 | 410 TOKEN_EXPIRED，授权仍 pending |
-| 越权调用员工接口 | 负例 4 | 401 UNAUTHENTICATED / 403 |
+| 越权调用员工接口 | 负例 1 开头 | 匿名 401 UNAUTHENTICATED，观察者角色 403 |
 
 ## 七、缺陷与处置记录
 
