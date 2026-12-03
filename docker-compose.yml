@@ -22,7 +22,8 @@ services:
       retries: 30
 
   minio:
-    image: ${MINIO_IMAGE:-minio/minio:RELEASE.2024-12-18T13-15-44Z}
+    image: ${MINIO_IMAGE:-bitnamilegacy/minio:latest}
+    user: "0:0"
     command: ["server", "/data", "--console-address", ":9001"]
     environment:
       MINIO_ROOT_USER: podcast-minio
