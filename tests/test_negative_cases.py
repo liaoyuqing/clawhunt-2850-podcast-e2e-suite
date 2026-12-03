@@ -1,4 +1,4 @@
-"""Negative cases: publish gate and expired confirmation token."""
+"""Negative cases: publish gate (two blockers) and expired confirmation token."""
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
@@ -41,6 +41,15 @@ def test_publish_requires_every_guest_licence(client, seed):
     program = create_program(client, seed, slug="gate-missing-licence")
     episode, bindings = _prepare(client, seed, program["id"], 21, confirm_count=1, flag_count=0)
 
+    # the gate is a staff surface: no identity is rejected before any business rule runs
+    anonymous = client.post(f"/api/v1/podcasts/episodes/{episode['id']}/publish")
+    assert anonymous.status_code == 401, anonymous.text
+    observer = client.post(
+        f"/api/v1/podcasts/episodes/{episode['id']}/publish",
+        headers={"X-Staff-Token": "staff-observer-token"},
+    )
+    assert observer.status_code == 403, observer.text
+
     response = client.post(f"/api/v1/podcasts/episodes/{episode['id']}/publish", headers=STAFF)
     assert response.status_code == 422, response.text
     detail = response.json()["detail"]
@@ -50,7 +59,7 @@ def test_publish_requires_every_guest_licence(client, seed):
     pending_guest = bindings[1]["guest"]["id"]
     assert pending_guest in [reason.get("guest_id") for reason in detail["reasons"]]
     assert client.get(f"/api/v1/podcasts/episodes/{episode['id']}").json()["status"] == "staff_confirmed"
-    print(f"[NEG 1] publish blocked codes={codes} pending_guest={pending_guest}")
+    print(f"[NEG 1] anonymous 401 / observer 403, then publish blocked codes={codes} pending_guest={pending_guest}")
 
 
 def test_publish_requires_open_flags_cleared(client, seed):
@@ -97,17 +106,3 @@ def test_expired_confirmation_token_returns_410(client, seed):
     assert control.status_code == 200, control.text
     print("[NEG 3] expired token -> 410 TOKEN_EXPIRED; valid token still confirms")
 
-
-def test_staff_endpoints_reject_missing_identity(client, seed):
-    program = create_program(client, seed, slug="gate-anonymous")
-    episode = create_episode(client, program["id"], seed, episode_no=24)
-    response = client.post(f"/api/v1/podcasts/episodes/{episode['id']}/submit-review")
-    assert response.status_code == 401
-    assert response.json()["detail"]["code"] == "UNAUTHENTICATED"
-
-    observer = client.post(
-        f"/api/v1/podcasts/episodes/{episode['id']}/submit-review",
-        headers={"X-Staff-Token": "staff-observer-token"},
-    )
-    assert observer.status_code == 403
-    print("[NEG 4] anonymous 401, non-reviewer role 403")

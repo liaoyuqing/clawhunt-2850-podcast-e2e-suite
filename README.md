@@ -21,7 +21,7 @@
 | `app/feed.py` | RSS 2.0 + iTunes 命名空间生成 |
 | `app/takedown.py` | 撤销授权后的下架编排：Episode、FeedItem、三条 Distribution |
 | `app/security.py` | 嘉宾确认令牌（HMAC 签名 + 服务端过期校验） |
-| `tests/` | 13 步主链路 + 4 条反例，共 17 个用例 |
+| `tests/` | 13 步主链路 + 3 条反例，共 16 个用例 |
 | `tests/helpers.py` | 业务动作封装 + **独立口径的指标 oracle**（不读被测代码的汇总逻辑） |
 | `tools/validate_feed.py` | Feed 结构校验器（19 项检查，单独进程执行，退出码即结论） |
 | `tools/run_local_e2e.py` | 本机单脚本跑法（无容器也可执行完整链路） |
@@ -53,7 +53,7 @@ pytest -v -s --junitxml=/reports/junit.xml --html=/reports/report.html --self-co
 python tools/run_local_e2e.py
 ```
 
-脚本会就地铺一套 SQLite 库与本地对象目录，起一个进程内 uvicorn，跑完 17 个用例并打印耗时。
+脚本会就地铺一套 SQLite 库与本地对象目录，起一个进程内 uvicorn，跑完 16 个用例并打印耗时。
 它跑的是同一份 `tests/`，断言一条不减，只是把 PostgreSQL / Redis / MinIO 退化成
 SQLite / 进程内缓存 / 本地目录。
 

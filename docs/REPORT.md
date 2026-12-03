@@ -25,16 +25,16 @@
 命令：
 
 ```
-python -m pytest -v -s --junitxml=docs/checks/junit-sqlite.xml
+python -m pytest -v -s --junitxml=docs/checks/local-sqlite.xml
 ```
 
-原始日志：`docs/checks/local-sqlite.log`；JUnit：`docs/checks/junit-sqlite.xml`。
+原始日志：`docs/checks/local-sqlite.log`；JUnit：`docs/checks/local-sqlite.xml`。
 
 结果：
 
 ```
-17 passed in 5.16s
-suite exit code 0，整条命令墙钟 7.6 秒
+16 passed in 2.38s
+suite exit code 0，整条命令墙钟 3.8 秒
 ```
 
 按用例，全部 PASSED。日志里可逐条看到每一环的实际产物，例如：
@@ -43,7 +43,7 @@ suite exit code 0，整条命令墙钟 7.6 秒
 [STEP 2] chapters=3 coverage_end_sec=600
 [STEP 3] storage_key=podcasts/ef8efdda-.../master.mp3 size=65536 backend={'backend': 'local', ...}
 [STEP 5] flags_imported=3 open=0 resolved=2 waived=1
-[STEP 8] status=published guid=founder-salon-e2e-s01e12-90f42494 pushes=1 distributions=3
+[STEP 8] status=published guid=founder-salon-e2e-s01e12-dee00c40 pushes=1 distributions=3
 [STEP 12] rollup plays=40 unique=40 seconds=15600 completes=10 rate=25.0 dashboard_ok
 [STEP 13] licence revoked -> episode unpublished, feed item removed, distributions pending_takedown
 ```
@@ -66,8 +66,8 @@ RESULT: PASS
 
 ```
 python tools/run_local_e2e.py
-17 passed in 8.05s
-[local-e2e] exit_code=0 elapsed_sec=11.6
+16 passed in 2.18s
+[local-e2e] exit_code=0 elapsed_sec=3.6
 ```
 
 原始日志：`docs/checks/local-single-script.log`。
@@ -77,23 +77,23 @@ python tools/run_local_e2e.py
 命令（连接串由环境变量注入，不入库）：
 
 ```
-SCHEMA_MODE=alembic PG_SCHEMA=podcast2850e2e python -m pytest -v -s --junitxml=docs/checks/junit-postgres.xml
+SCHEMA_MODE=alembic PG_SCHEMA=podcast2850e2e python -m pytest -v -s --junitxml=docs/checks/local-postgres.xml
 ```
 
-原始日志：`docs/checks/local-postgres.log`；JUnit：`docs/checks/junit-postgres.xml`。
+原始日志：`docs/checks/local-postgres.log`；JUnit：`docs/checks/local-postgres.xml`。
 
 结果：
 
 ```
-17 passed in 40.75s
-suite exit code 0，整条命令墙钟 45.2 秒
+16 passed in 35.28s
+suite exit code 0，整条命令墙钟 36.8 秒
 ```
 
 与 SQLite 方案的差异只在建表方式（alembic 迁移 vs create_all）与连接开销；
-17 个用例、断言条数、期望数值完全相同。JUnit 里 17 个 testcase 全无 failure / error：
+16 个用例、断言条数、期望数值完全相同。JUnit 里 16 个 testcase 全无 failure / error：
 
 ```
-<testsuite name="pytest" errors="0" failures="0" skipped="0" tests="17" ...>
+<testsuite name="pytest" errors="0" failures="0" skipped="0" tests="16" ...>
 ```
 
 迁移链：`migrations/versions/4eedabfffdd7_initial_podcast_schema.py`，建 16 张表，
