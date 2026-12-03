@@ -29,22 +29,28 @@ jobs:
           : > artifacts/04-image-resolve.log
           candidates=(
             "minio/minio:RELEASE.2024-12-18T13-15-44Z"
-            "quay.io/minio/minio:RELEASE.2024-12-18T13-15-44Z"
             "minio/minio:latest"
+            "quay.io/minio/minio:RELEASE.2024-12-18T13-15-44Z"
             "quay.io/minio/minio:latest"
+            "bitnami/minio:latest"
+            "bitnamilegacy/minio:latest"
+            "ghcr.io/seaweedfs/seaweedfs:latest"
+            "adobe/s3mock:latest"
+            "localstack/localstack:4"
           )
+          chosen=""
           for image in "${candidates[@]}"; do
-            echo "trying ${image}" | tee -a artifacts/04-image-resolve.log
+            echo "probing ${image}" | tee -a artifacts/04-image-resolve.log
             if docker pull "${image}" >> artifacts/04-image-resolve.log 2>&1; then
-              echo "resolved_image=${image}" | tee -a artifacts/04-image-resolve.log
-              echo "MINIO_IMAGE=${image}" >> "$GITHUB_ENV"
-              exit 0
+              echo "pull_ok ${image}" | tee -a artifacts/04-image-resolve.log
+              if [ -z "${chosen}" ]; then chosen="${image}"; fi
+            else
+              echo "pull_failed ${image}" | tee -a artifacts/04-image-resolve.log
             fi
-            echo "pull_failed ${image}" | tee -a artifacts/04-image-resolve.log
           done
-          echo "resolved_image=none" | tee -a artifacts/04-image-resolve.log
-          exit 1
-
+          echo "resolved_image=${chosen:-none}" | tee -a artifacts/04-image-resolve.log
+          if [ -z "${chosen}" ]; then exit 1; fi
+          echo "MINIO_IMAGE=${chosen}" >> "$GITHUB_ENV"
       - name: Pull images
         shell: bash
         run: |
