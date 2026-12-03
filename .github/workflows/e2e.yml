@@ -47,7 +47,13 @@ jobs:
             echo "== image reference in compose =="
             docker compose config | grep -m1 'image:.*minio'
             echo "== repo digest actually pulled =="
-            docker image inspect --format "{{index .RepoDigests 0}}" bitnamilegacy/minio
+            # the image is pulled by digest, so it carries no :tag in the local store;
+            # ask compose for the resolved reference and inspect that exact string.
+            image_ref=$(docker compose config --images | grep -m1 minio)
+            echo "resolved_ref=${image_ref}"
+            docker image inspect --format "{{index .RepoDigests 0}}" "${image_ref}"
+            echo "== manifest list holds more than one architecture =="
+            docker buildx imagetools inspect "${image_ref}" 2>/dev/null | grep -c "Platform:" || true
           } 2>&1 | tee artifacts/05-minio-digest.txt
 
       - name: Build images
