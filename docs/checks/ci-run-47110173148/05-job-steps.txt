@@ -1,0 +1,19 @@
+job compose-e2e conclusion=failure started=2026-12-03T12:54:07Z completed=2026-12-03T12:54:18Z
+  step 1 success Set up job 2026-12-03T12:54:08Z -> 2026-12-03T12:54:08Z
+  step 2 success Run actions/checkout@v4 2026-12-03T12:54:08Z -> 2026-12-03T12:54:09Z
+  step 3 success Toolchain versions 2026-12-03T12:54:09Z -> 2026-12-03T12:54:10Z
+  step 4 success Pull images 2026-12-03T12:54:10Z -> 2026-12-03T12:54:14Z
+  step 5 failure Object store image digest 2026-12-03T12:54:14Z -> 2026-12-03T12:54:14Z
+  step 6 skipped Build images 2026-12-03T12:54:14Z -> 2026-12-03T12:54:14Z
+  step 7 skipped Start stack 2026-12-03T12:54:14Z -> 2026-12-03T12:54:14Z
+  step 8 skipped Stack status 2026-12-03T12:54:14Z -> 2026-12-03T12:54:14Z
+  step 9 skipped Database version 2026-12-03T12:54:14Z -> 2026-12-03T12:54:14Z
+  step 10 skipped MinIO health and bucket 2026-12-03T12:54:14Z -> 2026-12-03T12:54:14Z
+  step 11 skipped Run e2e suite 2026-12-03T12:54:14Z -> 2026-12-03T12:54:14Z
+  step 12 success Object store contents after the run 2026-12-03T12:54:14Z -> 2026-12-03T12:54:14Z
+  step 13 success Collected reports 2026-12-03T12:54:14Z -> 2026-12-03T12:54:14Z
+  step 14 success Service logs 2026-12-03T12:54:14Z -> 2026-12-03T12:54:14Z
+  step 15 success Upload evidence 2026-12-03T12:54:14Z -> 2026-12-03T12:54:15Z
+  step 16 success Teardown 2026-12-03T12:54:15Z -> 2026-12-03T12:54:15Z
+  step 32 success Post Run actions/checkout@v4 2026-12-03T12:54:15Z -> 2026-12-03T12:54:16Z
+  step 33 success Complete job 2026-12-03T12:54:16Z -> 2026-12-03T12:54:16Z

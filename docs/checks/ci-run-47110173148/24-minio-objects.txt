@@ -1,0 +1,6 @@
+== mc ls -r of the media bucket after the suite ==
+service "minio" is not running
+service "minio" is not running
+
+== bucket disk usage ==
+service "minio" is not running

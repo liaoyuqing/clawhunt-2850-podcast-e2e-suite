@@ -1,0 +1,5 @@
+== image reference in compose ==
+    image: bitnamilegacy/minio@sha256:451fe6858cb7-redacted
+== repo digest actually pulled ==
+
+Error response from daemon: No such image: bitnamilegacy/minio:latest

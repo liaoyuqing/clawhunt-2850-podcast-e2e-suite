@@ -1,0 +1,10 @@
+artifacts:
+total 20
+-rw-r--r-- 1 runner runner  800 Dec  3 12:54 00-docker-version.txt
+-rw-r--r-- 1 runner runner  241 Dec  3 12:54 05-minio-digest.txt
+-rw-r--r-- 1 runner runner 5010 Dec  3 12:54 05-pull.log
+-rw-r--r-- 1 runner runner  169 Dec  3 12:54 24-minio-objects.txt
+-rw-r--r-- 1 runner runner    0 Dec  3 12:54 32-report-files.txt
+
+reports:
+total 0
