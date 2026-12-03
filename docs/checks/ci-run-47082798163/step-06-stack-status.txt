@@ -1,0 +1,9 @@
+﻿2026-12-03T10:07:43.8054557Z ##[group]Run set -o pipefail
+2026-12-03T10:07:43.8054904Z [36;1mset -o pipefail[0m
+2026-12-03T10:07:43.8055305Z [36;1mdocker compose ps 2>&1 | tee artifacts/21-ps.txt[0m
+2026-12-03T10:07:43.8079023Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T10:07:43.8079683Z ##[endgroup]
+2026-12-03T10:07:43.8837805Z NAME                     IMAGE                COMMAND                  SERVICE    CREATED          STATUS                   PORTS
+2026-12-03T10:07:43.8838737Z podcast-e2e-api-1        podcast-e2e-api      "python -m app.serve"    api        10 seconds ago   Up 5 seconds (healthy)   8000/tcp
+2026-12-03T10:07:43.8840270Z podcast-e2e-postgres-1   postgres:16-alpine   "docker-entrypoint.s…"   postgres   10 seconds ago   Up 9 seconds (healthy)   5432/tcp
+2026-12-03T10:07:43.8841150Z podcast-e2e-redis-1      redis:7-alpine       "docker-entrypoint.s…"   redis      10 seconds ago   Up 9 seconds (healthy)   6379/tcp

@@ -1,0 +1,4 @@
+NAME                     IMAGE                COMMAND                  SERVICE    CREATED          STATUS                   PORTS
+podcast-e2e-api-1        podcast-e2e-api      "python -m app.serve"    api        10 seconds ago   Up 5 seconds (healthy)   8000/tcp
+podcast-e2e-postgres-1   postgres:16-alpine   "docker-entrypoint.s…"   postgres   10 seconds ago   Up 9 seconds (healthy)   5432/tcp
+podcast-e2e-redis-1      redis:7-alpine       "docker-entrypoint.s…"   redis      10 seconds ago   Up 9 seconds (healthy)   6379/tcp

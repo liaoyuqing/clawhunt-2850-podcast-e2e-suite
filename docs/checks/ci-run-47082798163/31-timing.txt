@@ -1,0 +1,4 @@
+suite_exit_code=0
+suite_duration_sec=3
+suite_started_at=2026-12-03T10:07:43Z
+suite_finished_at=2026-12-03T10:07:46Z

@@ -1,0 +1,20 @@
+﻿2026-12-03T10:07:48.2233454Z ##[group]Run docker compose down -v --remove-orphans || true
+2026-12-03T10:07:48.2233897Z [36;1mdocker compose down -v --remove-orphans || true[0m
+2026-12-03T10:07:48.2252722Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T10:07:48.2253042Z ##[endgroup]
+2026-12-03T10:07:48.2850862Z  Container podcast-e2e-api-1 Stopping 
+2026-12-03T10:07:48.6968202Z  Container podcast-e2e-api-1 Stopped 
+2026-12-03T10:07:48.6968858Z  Container podcast-e2e-api-1 Removing 
+2026-12-03T10:07:48.7014014Z  Container podcast-e2e-api-1 Removed 
+2026-12-03T10:07:48.7014524Z  Container podcast-e2e-redis-1 Stopping 
+2026-12-03T10:07:48.7015027Z  Container podcast-e2e-postgres-1 Stopping 
+2026-12-03T10:07:48.7658128Z  Container podcast-e2e-postgres-1 Stopped 
+2026-12-03T10:07:48.7658784Z  Container podcast-e2e-postgres-1 Removing 
+2026-12-03T10:07:48.7823317Z  Container podcast-e2e-postgres-1 Removed 
+2026-12-03T10:07:48.8440497Z  Container podcast-e2e-redis-1 Stopped 
+2026-12-03T10:07:48.8441068Z  Container podcast-e2e-redis-1 Removing 
+2026-12-03T10:07:48.8498175Z  Container podcast-e2e-redis-1 Removed 
+2026-12-03T10:07:48.8502859Z  Volume podcast-e2e_media Removing 
+2026-12-03T10:07:48.8504210Z  Network podcast-e2e_default Removing 
+2026-12-03T10:07:48.8508919Z  Volume podcast-e2e_media Removed 
+2026-12-03T10:07:48.9055399Z  Network podcast-e2e_default Removed 

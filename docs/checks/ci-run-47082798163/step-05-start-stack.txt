@@ -1,0 +1,113 @@
+﻿2026-12-03T10:07:30.2500730Z ##[group]Run set -o pipefail
+2026-12-03T10:07:30.2501072Z [36;1mset -o pipefail[0m
+2026-12-03T10:07:30.2501468Z [36;1mdocker compose up -d --wait --wait-timeout 300 postgres redis api 2>&1 | tee artifacts/20-up.log[0m
+2026-12-03T10:07:30.2520167Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T10:07:30.2520613Z ##[endgroup]
+2026-12-03T10:07:30.3120659Z  Image redis:7-alpine Pulling 
+2026-12-03T10:07:30.3121032Z  Image postgres:16-alpine Pulling 
+2026-12-03T10:07:31.2173918Z  881fc932939e Pulling fs layer 0B
+2026-12-03T10:07:31.2174517Z  6cedc56424d1 Pulling fs layer 0B
+2026-12-03T10:07:31.2175200Z  59b353deb50e Pulling fs layer 0B
+2026-12-03T10:07:31.2175606Z  576cb8ef4643 Pulling fs layer 0B
+2026-12-03T10:07:31.2176039Z  7a36a4ed4172 Pulling fs layer 0B
+2026-12-03T10:07:31.2176638Z  cc382d912eb7 Pulling fs layer 0B
+2026-12-03T10:07:31.2177039Z  8e5860b895ab Pulling fs layer 0B
+2026-12-03T10:07:31.2177374Z  98e9a0326760 Pulling fs layer 0B
+2026-12-03T10:07:31.2177706Z  47714f1b82c2 Pulling fs layer 0B
+2026-12-03T10:07:31.2178201Z  b9f6a8f632b2 Pulling fs layer 0B
+2026-12-03T10:07:31.2294940Z  4a603bc2424c Pulling fs layer 0B
+2026-12-03T10:07:31.2295626Z  ad83137ff0b2 Pulling fs layer 0B
+2026-12-03T10:07:31.2295976Z  f55179448640 Pulling fs layer 0B
+2026-12-03T10:07:31.2296451Z  710f3da1112f Pulling fs layer 0B
+2026-12-03T10:07:31.2296783Z  0e50696bc150 Pulling fs layer 0B
+2026-12-03T10:07:31.2297049Z  4f4fb700ef54 Pulling fs layer 0B
+2026-12-03T10:07:31.2297290Z  6c0bde7286d0 Pulling fs layer 0B
+2026-12-03T10:07:31.3151745Z  4f4fb700ef54 Already exists 0B
+2026-12-03T10:07:31.3153085Z  4a603bc2424c Download complete 0B
+2026-12-03T10:07:31.4150349Z  f55179448640 Downloading 2.097MB
+2026-12-03T10:07:31.4163668Z  7a36a4ed4172 Download complete 0B
+2026-12-03T10:07:31.4194072Z  881fc932939e Download complete 0B
+2026-12-03T10:07:31.4194624Z  576cb8ef4643 Downloading 2.097MB
+2026-12-03T10:07:31.4225711Z  6cedc56424d1 Download complete 0B
+2026-12-03T10:07:31.4234563Z  8e5860b895ab Download complete 0B
+2026-12-03T10:07:31.4250482Z  881fc932939e Extracting 1B
+2026-12-03T10:07:31.5147617Z  cc382d912eb7 Download complete 0B
+2026-12-03T10:07:31.5148268Z  f55179448640 Download complete 0B
+2026-12-03T10:07:31.5151201Z  b9f6a8f632b2 Download complete 0B
+2026-12-03T10:07:31.5151542Z  576cb8ef4643 Downloading 30.41MB
+2026-12-03T10:07:31.5151876Z  710f3da1112f Download complete 0B
+2026-12-03T10:07:31.5156719Z  98e9a0326760 Download complete 0B
+2026-12-03T10:07:31.5165241Z  47714f1b82c2 Download complete 0B
+2026-12-03T10:07:31.5165771Z  6c0bde7286d0 Download complete 0B
+2026-12-03T10:07:31.5168643Z  ad83137ff0b2 Download complete 0B
+2026-12-03T10:07:31.5169079Z  59b353deb50e Download complete 0B
+2026-12-03T10:07:31.5173545Z  0e50696bc150 Download complete 0B
+2026-12-03T10:07:31.5212037Z  881fc932939e Extracting 1B
+2026-12-03T10:07:31.5291577Z  710f3da1112f Extracting 1B
+2026-12-03T10:07:31.6148246Z  576cb8ef4643 Downloading 53.48MB
+2026-12-03T10:07:31.6220120Z  881fc932939e Pull complete 0B
+2026-12-03T10:07:31.6239298Z  710f3da1112f Pull complete 0B
+2026-12-03T10:07:31.7161463Z  02682a6b40e8 Download complete 0B
+2026-12-03T10:07:31.7162332Z  576cb8ef4643 Downloading 81.79MB
+2026-12-03T10:07:31.7162697Z  dfed3a5d50b9 Download complete 0B
+2026-12-03T10:07:31.7206107Z  7a36a4ed4172 Pull complete 0B
+2026-12-03T10:07:31.7231253Z  6cedc56424d1 Pull complete 0B
+2026-12-03T10:07:31.7239149Z  f55179448640 Extracting 1B
+2026-12-03T10:07:31.7262526Z  6c0bde7286d0 Pull complete 0B
+2026-12-03T10:07:31.7277197Z  cc382d912eb7 Pull complete 0B
+2026-12-03T10:07:31.7278036Z  ad83137ff0b2 Pull complete 0B
+2026-12-03T10:07:31.7367346Z  59b353deb50e Pull complete 0B
+2026-12-03T10:07:31.8148054Z  5864e364268f Download complete 0B
+2026-12-03T10:07:31.8174845Z  dada3b93fb98 Download complete 0B
+2026-12-03T10:07:31.8175714Z  576cb8ef4643 Downloading 111.5MB
+2026-12-03T10:07:31.8265805Z  f55179448640 Extracting 1B
+2026-12-03T10:07:31.8903112Z  4f4fb700ef54 Pull complete 0B
+2026-12-03T10:07:31.8920161Z  4a603bc2424c Pull complete 0B
+2026-12-03T10:07:31.8962106Z  f55179448640 Pull complete 0B
+2026-12-03T10:07:31.8974389Z  0e50696bc150 Pull complete 0B
+2026-12-03T10:07:31.8985855Z  Image redis:7-alpine Pulled 
+2026-12-03T10:07:31.9141569Z  576cb8ef4643 Download complete 0B
+2026-12-03T10:07:31.9207350Z  576cb8ef4643 Extracting 1B
+2026-12-03T10:07:32.0186603Z  576cb8ef4643 Extracting 1B
+2026-12-03T10:07:32.1214989Z  576cb8ef4643 Extracting 1B
+2026-12-03T10:07:32.2188766Z  576cb8ef4643 Extracting 1B
+2026-12-03T10:07:32.3213075Z  576cb8ef4643 Extracting 1B
+2026-12-03T10:07:32.4205291Z  576cb8ef4643 Extracting 1B
+2026-12-03T10:07:32.5210919Z  576cb8ef4643 Extracting 1B
+2026-12-03T10:07:32.6214489Z  576cb8ef4643 Extracting 1B
+2026-12-03T10:07:32.7202520Z  576cb8ef4643 Extracting 1B
+2026-12-03T10:07:32.8219173Z  576cb8ef4643 Extracting 1B
+2026-12-03T10:07:32.9206981Z  576cb8ef4643 Extracting 2B
+2026-12-03T10:07:33.0212684Z  576cb8ef4643 Extracting 2B
+2026-12-03T10:07:33.0553397Z  8e5860b895ab Pull complete 0B
+2026-12-03T10:07:33.0560586Z  b9f6a8f632b2 Pull complete 0B
+2026-12-03T10:07:33.0570957Z  98e9a0326760 Pull complete 0B
+2026-12-03T10:07:33.0589052Z  47714f1b82c2 Pull complete 0B
+2026-12-03T10:07:33.0598257Z  576cb8ef4643 Pull complete 0B
+2026-12-03T10:07:33.0601637Z  Image postgres:16-alpine Pulled 
+2026-12-03T10:07:33.0882313Z  Network podcast-e2e_default Creating 
+2026-12-03T10:07:33.1086352Z  Network podcast-e2e_default Created 
+2026-12-03T10:07:33.1089904Z  Volume podcast-e2e_media Creating 
+2026-12-03T10:07:33.1110089Z  Volume podcast-e2e_media Created 
+2026-12-03T10:07:33.1119504Z  Container podcast-e2e-postgres-1 Creating 
+2026-12-03T10:07:33.1119872Z  Container podcast-e2e-redis-1 Creating 
+2026-12-03T10:07:33.9799089Z  Container podcast-e2e-redis-1 Created 
+2026-12-03T10:07:33.9799758Z  Container podcast-e2e-postgres-1 Created 
+2026-12-03T10:07:33.9800457Z  Container podcast-e2e-api-1 Creating 
+2026-12-03T10:07:33.9979376Z  Container podcast-e2e-api-1 Created 
+2026-12-03T10:07:34.0170181Z  Container podcast-e2e-postgres-1 Starting 
+2026-12-03T10:07:34.0171145Z  Container podcast-e2e-redis-1 Starting 
+2026-12-03T10:07:34.7138762Z  Container podcast-e2e-redis-1 Started 
+2026-12-03T10:07:34.7139344Z  Container podcast-e2e-postgres-1 Started 
+2026-12-03T10:07:34.7139891Z  Container podcast-e2e-postgres-1 Waiting 
+2026-12-03T10:07:34.7140303Z  Container podcast-e2e-redis-1 Waiting 
+2026-12-03T10:07:38.2147006Z  Container podcast-e2e-redis-1 Healthy 
+2026-12-03T10:07:38.2147845Z  Container podcast-e2e-postgres-1 Healthy 
+2026-12-03T10:07:38.2148262Z  Container podcast-e2e-api-1 Starting 
+2026-12-03T10:07:38.2951179Z  Container podcast-e2e-api-1 Started 
+2026-12-03T10:07:38.2951827Z  Container podcast-e2e-redis-1 Waiting 
+2026-12-03T10:07:38.2952431Z  Container podcast-e2e-api-1 Waiting 
+2026-12-03T10:07:38.2952993Z  Container podcast-e2e-postgres-1 Waiting 
+2026-12-03T10:07:38.7967071Z  Container podcast-e2e-redis-1 Healthy 
+2026-12-03T10:07:38.7970271Z  Container podcast-e2e-postgres-1 Healthy 
+2026-12-03T10:07:43.7970268Z  Container podcast-e2e-api-1 Healthy 

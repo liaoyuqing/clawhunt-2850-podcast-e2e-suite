@@ -1,0 +1,34 @@
+﻿2026-12-03T10:07:06.2149760Z ##[group]Run mkdir -p artifacts reports
+2026-12-03T10:07:06.2150328Z [36;1mmkdir -p artifacts reports[0m
+2026-12-03T10:07:06.2150784Z [36;1m{ docker version; echo; docker compose version; } 2>&1 | tee artifacts/00-docker-version.txt[0m
+2026-12-03T10:07:06.2173852Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T10:07:06.2174232Z ##[endgroup]
+2026-12-03T10:07:08.9205845Z Client: Docker Engine - Community
+2026-12-03T10:07:08.9206971Z  Version:           29.4.2
+2026-12-03T10:07:08.9207666Z  API version:       1.54
+2026-12-03T10:07:08.9208269Z  Go version:        go1.26.2
+2026-12-03T10:07:08.9208745Z  Git commit:        055a478
+2026-12-03T10:07:08.9209071Z  Built:             Fri May  1 10:24:04 2026
+2026-12-03T10:07:08.9209504Z  OS/Arch:           linux/amd64
+2026-12-03T10:07:08.9209748Z  Context:           default
+2026-12-03T10:07:08.9209920Z 
+2026-12-03T10:07:08.9210074Z Server: Docker Engine - Community
+2026-12-03T10:07:08.9210427Z  Engine:
+2026-12-03T10:07:08.9210723Z   Version:          29.4.2
+2026-12-03T10:07:08.9211166Z   API version:      1.54 (minimum version 1.40)
+2026-12-03T10:07:08.9211490Z   Go version:       go1.26.2
+2026-12-03T10:07:08.9211745Z   Git commit:       d329809
+2026-12-03T10:07:08.9211994Z   Built:            Fri May  1 10:24:04 2026
+2026-12-03T10:07:08.9212303Z   OS/Arch:          linux/amd64
+2026-12-03T10:07:08.9212550Z   Experimental:     false
+2026-12-03T10:07:08.9212766Z  containerd:
+2026-12-03T10:07:08.9213015Z   Version:          v2.4.2
+2026-12-03T10:07:08.9213290Z   GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-12-03T10:07:08.9213600Z  runc:
+2026-12-03T10:07:08.9213810Z   Version:          1.5.3
+2026-12-03T10:07:08.9214061Z   GitCommit:        v1.5.3-0-g46365c62
+2026-12-03T10:07:08.9214330Z  docker-init:
+2026-12-03T10:07:08.9214540Z   Version:          0.19.0
+2026-12-03T10:07:08.9214781Z   GitCommit:        de40ad0
+2026-12-03T10:07:08.9246832Z 
+2026-12-03T10:07:11.2606724Z Docker Compose version v5.1.3

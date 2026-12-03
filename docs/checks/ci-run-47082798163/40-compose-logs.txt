@@ -1,0 +1,146 @@
+postgres-1  | The files belonging to this database system will be owned by user "postgres".
+postgres-1  | This user must also own the server process.
+postgres-1  | 
+postgres-1  | The database cluster will be initialized with locale "en_US.utf8".
+postgres-1  | The default database encoding has accordingly been set to "UTF8".
+postgres-1  | The default text search configuration will be set to "english".
+redis-1     | 1:C 03 Dec 2026 10:07:34.718 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+redis-1     | 1:C 03 Dec 2026 10:07:34.718 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1     | 1:C 03 Dec 2026 10:07:34.718 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+redis-1     | 1:C 03 Dec 2026 10:07:34.718 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+redis-1     | 1:M 03 Dec 2026 10:07:34.718 * monotonic clock: POSIX clock_gettime
+redis-1     | 1:M 03 Dec 2026 10:07:34.719 * Running mode=standalone, port=6379.
+postgres-1  | 
+postgres-1  | Data page checksums are disabled.
+postgres-1  | 
+postgres-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgres-1  | creating subdirectories ... ok
+postgres-1  | selecting dynamic shared memory implementation ... posix
+postgres-1  | selecting default max_connections ... 100
+postgres-1  | selecting default shared_buffers ... 128MB
+postgres-1  | selecting default time zone ... UTC
+postgres-1  | creating configuration files ... ok
+postgres-1  | running bootstrap script ... ok
+postgres-1  | sh: locale: not found
+postgres-1  | 2026-12-03 10:07:34.955 UTC [36] WARNING:  no usable system locales were found
+postgres-1  | performing post-bootstrap initialization ... ok
+postgres-1  | initdb: warning: enabling "trust" authentication for local connections
+postgres-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1  | syncing data to disk ... ok
+postgres-1  | 
+postgres-1  | 
+postgres-1  | Success. You can now start the database server using:
+postgres-1  | 
+postgres-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgres-1  | 
+postgres-1  | waiting for server to start....2026-12-03 10:07:35.231 UTC [42] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres-1  | 2026-12-03 10:07:35.232 UTC [42] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-12-03 10:07:35.233 UTC [45] LOG:  database system was shut down at 2026-12-03 10:07:35 UTC
+postgres-1  | 2026-12-03 10:07:35.235 UTC [42] LOG:  database system is ready to accept connections
+postgres-1  |  done
+postgres-1  | server started
+postgres-1  | CREATE DATABASE
+postgres-1  | 
+postgres-1  | 
+postgres-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgres-1  | 
+postgres-1  | waiting for server to shut down....2026-12-03 10:07:35.353 UTC [42] LOG:  received fast shutdown request
+postgres-1  | 2026-12-03 10:07:35.353 UTC [42] LOG:  aborting any active transactions
+postgres-1  | 2026-12-03 10:07:35.355 UTC [42] LOG:  background worker "logical replication launcher" (PID 48) exited with exit code 1
+postgres-1  | 2026-12-03 10:07:35.355 UTC [43] LOG:  shutting down
+postgres-1  | 2026-12-03 10:07:35.356 UTC [43] LOG:  checkpoint starting: shutdown immediate
+postgres-1  | 2026-12-03 10:07:35.367 UTC [43] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.010 s, sync=0.001 s, total=0.012 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
+postgres-1  | 2026-12-03 10:07:35.370 UTC [42] LOG:  database system is shut down
+postgres-1  |  done
+postgres-1  | server stopped
+postgres-1  | 
+postgres-1  | PostgreSQL init process complete; ready for start up.
+postgres-1  | 
+postgres-1  | 2026-12-03 10:07:35.467 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres-1  | 2026-12-03 10:07:35.467 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1  | 2026-12-03 10:07:35.467 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1  | 2026-12-03 10:07:35.468 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-12-03 10:07:35.469 UTC [58] LOG:  database system was shut down at 2026-12-03 10:07:35 UTC
+postgres-1  | 2026-12-03 10:07:35.472 UTC [1] LOG:  database system is ready to accept connections
+redis-1     | 1:M 03 Dec 2026 10:07:34.719 * Server initialized
+redis-1     | 1:M 03 Dec 2026 10:07:34.719 * Ready to accept connections tcp
+api-1       | INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+api-1       | INFO  [alembic.runtime.migration] Will assume transactional DDL.
+api-1       | INFO  [alembic.runtime.migration] Running upgrade  -> 4eedabfffdd7, initial podcast schema
+api-1       | INFO:     Started server process [1]
+api-1       | INFO:     Waiting for application startup.
+api-1       | INFO:     Application startup complete.
+api-1       | INFO:     Uvicorn running on http://172.18.0.4:8000 (Press CTRL+C to quit)
+api-1       | INFO:     172.18.0.4:60590 - "GET /healthz HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/programs HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/programs/0b3f7ce0-e6d5-4f88-95e1-3028090c202b/episodes HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/stub/wechat/subscribers HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/chapters HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/audio HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "GET /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/audio HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/guests HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "PATCH /api/v1/podcasts/licenses/ffde2cd5-295c-45de-abfd-73067fe1c7d6 HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "PATCH /api/v1/podcasts/licenses/72ca6ece-dea2-4bb5-b77b-65a84b3dfd60 HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/flags/import HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "PATCH /api/v1/podcasts/flags/aec6b42b-425e-4012-b2f8-34d2b2d89340 HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "PATCH /api/v1/podcasts/flags/9a49e6b8-e9a9-4e98-b68a-88c966176b34 HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "PATCH /api/v1/podcasts/flags/9dd59ef4-b1f8-4d1c-939b-b8a19b640035 HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "GET /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/flags HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/submit-review HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/submit-review HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/staff-approve HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "GET /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/licenses HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/publish HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "GET /feed/founder-salon-e2e.xml HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/stub/wechat/subscribers HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "GET /api/v1/podcasts/stub/wechat/messages HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/listen-events HTTP/1.1" 202 Accepted
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/listen-events HTTP/1.1" 202 Accepted
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/listen-events HTTP/1.1" 202 Accepted
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/metrics/rollup HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "GET /api/v1/podcasts/dashboard?program_id=0b3f7ce0-e6d5-4f88-95e1-3028090c202b&date=2026-11-20 HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/licenses/ffde2cd5-295c-45de-abfd-73067fe1c7d6/revoke HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "GET /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "GET /feed/founder-salon-e2e.xml HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "GET /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/distributions HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/9025c57e-0153-4fea-906e-2fdb3d81c8af/publish HTTP/1.1" 422 Unprocessable Entity
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/programs HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/programs/f1e609d9-84b3-431f-ac00-154da03bc436/episodes HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/17dbcdc8-df0a-4597-9aa9-58494378ae7b/chapters HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/17dbcdc8-df0a-4597-9aa9-58494378ae7b/audio HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/17dbcdc8-df0a-4597-9aa9-58494378ae7b/guests HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "PATCH /api/v1/podcasts/licenses/276c0f35-791a-4ef4-ac76-4a16f0987696 HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "PATCH /api/v1/podcasts/licenses/90ad86eb-0e16-4097-b1f9-9f16e4bfad7a HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/17dbcdc8-df0a-4597-9aa9-58494378ae7b/submit-review HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/17dbcdc8-df0a-4597-9aa9-58494378ae7b/staff-approve HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/17dbcdc8-df0a-4597-9aa9-58494378ae7b/publish HTTP/1.1" 422 Unprocessable Entity
+api-1       | INFO:     172.18.0.5:60362 - "GET /api/v1/podcasts/episodes/17dbcdc8-df0a-4597-9aa9-58494378ae7b HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/programs HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/programs/275b0a2c-f413-47f1-9a84-3c21f92b21ae/episodes HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/0da51310-cdea-4a76-8530-0b94907165c0/chapters HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/0da51310-cdea-4a76-8530-0b94907165c0/audio HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/0da51310-cdea-4a76-8530-0b94907165c0/guests HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "PATCH /api/v1/podcasts/licenses/ad4d2bed-e855-4078-8958-1b3f52f6c1d7 HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "PATCH /api/v1/podcasts/licenses/c92ff5b4-4796-4c8e-a596-d861e639a248 HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/0da51310-cdea-4a76-8530-0b94907165c0/flags/import HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/0da51310-cdea-4a76-8530-0b94907165c0/submit-review HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/0da51310-cdea-4a76-8530-0b94907165c0/staff-approve HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/0da51310-cdea-4a76-8530-0b94907165c0/publish HTTP/1.1" 422 Unprocessable Entity
+api-1       | INFO:     172.18.0.5:60362 - "GET /api/v1/podcasts/episodes/0da51310-cdea-4a76-8530-0b94907165c0/flags HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "PATCH /api/v1/podcasts/flags/782535d0-1edf-4d93-9e5b-b01d7f517327 HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/0da51310-cdea-4a76-8530-0b94907165c0/publish HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/programs HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/programs/a0711db3-3408-4135-8c98-bd586050fc3c/episodes HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/379cefc3-9b4f-4b65-a5c3-66b6ad6816ba/guests HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 410 Gone
+api-1       | INFO:     172.18.0.5:60362 - "GET /api/v1/podcasts/episodes/379cefc3-9b4f-4b65-a5c3-66b6ad6816ba/licenses HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/programs HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/programs/ec9e4284-cc4e-4de2-a498-ba4ee1ece850/episodes HTTP/1.1" 201 Created
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/ec1a6f2e-7466-4dfc-b0a9-4d8186fb6261/submit-review HTTP/1.1" 401 Unauthorized
+api-1       | INFO:     172.18.0.5:60362 - "POST /api/v1/podcasts/episodes/ec1a6f2e-7466-4dfc-b0a9-4d8186fb6261/submit-review HTTP/1.1" 403 Forbidden

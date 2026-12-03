@@ -1,0 +1,19 @@
+﻿2026-12-03T10:07:46.5236669Z ##[group]Run ls -l reports artifacts 2>&1 | tee artifacts/32-report-files.txt
+2026-12-03T10:07:46.5237157Z [36;1mls -l reports artifacts 2>&1 | tee artifacts/32-report-files.txt[0m
+2026-12-03T10:07:46.5254051Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T10:07:46.5254381Z ##[endgroup]
+2026-12-03T10:07:46.5310444Z artifacts:
+2026-12-03T10:07:46.5310862Z total 48
+2026-12-03T10:07:46.5311257Z -rw-r--r-- 1 runner runner   800 Dec  3 10:07 00-docker-version.txt
+2026-12-03T10:07:46.5311729Z -rw-r--r-- 1 runner runner 20012 Dec  3 10:07 10-build.log
+2026-12-03T10:07:46.5312147Z -rw-r--r-- 1 runner runner  3693 Dec  3 10:07 20-up.log
+2026-12-03T10:07:46.5312459Z -rw-r--r-- 1 runner runner   533 Dec  3 10:07 21-ps.txt
+2026-12-03T10:07:46.5312823Z -rw-r--r-- 1 runner runner   281 Dec  3 10:07 22-postgres-version.txt
+2026-12-03T10:07:46.5313219Z -rw-r--r-- 1 runner runner  4372 Dec  3 10:07 30-pytest.log
+2026-12-03T10:07:46.5313651Z -rw-r--r-- 1 runner runner   116 Dec  3 10:07 31-timing.txt
+2026-12-03T10:07:46.5314212Z -rw-r--r-- 1 runner runner     0 Dec  3 10:07 32-report-files.txt
+2026-12-03T10:07:46.5314489Z 
+2026-12-03T10:07:46.5314594Z reports:
+2026-12-03T10:07:46.5314901Z total 48
+2026-12-03T10:07:46.5315222Z -rw-r--r-- 1 root root  2035 Dec  3 10:07 junit.xml
+2026-12-03T10:07:46.5315758Z -rw-r--r-- 1 root root 43021 Dec  3 10:07 report.html

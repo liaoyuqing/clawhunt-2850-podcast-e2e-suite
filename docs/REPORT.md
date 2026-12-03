@@ -106,9 +106,11 @@ suite exit code 0，整条命令墙钟 45.2 秒
 | SQLite | 5.16 s | 7.6 s | 余量 98% |
 | PostgreSQL 16 + Redis | 40.75 s | 45.2 s | 余量 92% |
 | 单脚本 `run_local_e2e.py` | 8.05 s | 11.6 s | 余量 98% |
+| CI 容器内（compose） | 1.61 s | 53 s（作业全长，含构建与起栈） | 余量 91% |
 
-即使把容器构建、四个服务的健康检查等待、镜像拉取全部计入，CI 作业的超时上限也设成了
-20 分钟，而流水线里只有一次镜像构建和一次测试进程，实测口径远低于要求的 10 分钟。
+CI 那行是端到端口径：从拉代码、构建镜像、等三个服务健康、跑完 17 个用例、上传证据、
+销毁栈，整个作业 53 秒，同样在 10 分钟以内。工作流里的作业超时上限设成 20 分钟，
+只是兜底，实测离上限还很远。
 
 ## 五、容器编排与 CI
 
@@ -122,10 +124,84 @@ api 与 tests 都带健康检查，`tests` 用 `depends_on: condition: service_h
 `docker compose run --rm --no-deps tests` 并用 shell 记录起止时间与退出码 →
 收集报告清单 → 落全量服务日志 → 上传 `e2e-evidence` artifact → 销毁。
 
-**本机实跑情况：** 本机无容器运行时，compose 链路未在本机执行过，
-因此不声称 CI 已通过。上文第二节、第三节给出的是在同一份测试代码上、
-用 SQLite 与真实 PostgreSQL 16 两条路径得到的完整通过结果，可作为等价本地证据；
-compose 与 workflow 的编排逻辑与之共用同一份 `tests/` 与同一份环境变量注入方式。
+### CI 实跑结果（真跑 docker compose）
+
+本机没有容器运行时，所以把 compose 交给 GitHub Actions 的 ubuntu-latest 真跑，
+运行记录与产出的原始文件都入库，可离线核对。
+
+- 运行页：https://github.com/liaoyuqing/clawhunt-2850-podcast-e2e-suite/actions/runs/47082798163
+- 运行号：47082798163，事件 push，提交 241267e，第 1 次尝试
+- 结论：**success**，作业 `compose-e2e` 12 个步骤全部 success
+- 起止：作业 10:06:59Z → 10:07:52Z，合计 **53 秒**；整条 run 10:06:54Z → 10:07:53Z，**59 秒**
+
+各步骤耗时（UTC）：
+
+| 步骤 | 起 | 止 | 结论 |
+| --- | --- | --- | --- |
+| 工具链版本 | 10:07:06 | 10:07:11 | success |
+| 构建镜像 | 10:07:11 | 10:07:30 | success |
+| 起栈（等健康） | 10:07:30 | 10:07:43 | success |
+| 栈状态 | 10:07:43 | 10:07:43 | success |
+| 库版本 | 10:07:43 | 10:07:43 | success |
+| 跑测试 | 10:07:43 | 10:07:46 | success |
+| 收集报告 | 10:07:46 | 10:07:46 | success |
+| 服务日志 | 10:07:46 | 10:07:46 | success |
+| 上传证据 | 10:07:46 | 10:07:48 | success |
+| 销毁 | 10:07:48 | 10:07:48 | success |
+
+测试进程自己在 `artifacts/31-timing.txt` 里记了时间和退出码：
+
+```
+suite_exit_code=0
+suite_duration_sec=3
+suite_started_at=2026-12-03T10:07:43Z
+suite_finished_at=2026-12-03T10:07:46Z
+```
+
+容器里跑的确实是 PostgreSQL 16，不是退化路径：
+
+```
+$ docker compose exec -T postgres psql -U podcast -d podcast -c "select version();"
+ PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+```
+
+栈起来三个服务，两个带健康检查，api 起来了 tests 才跑：
+
+```
+NAME                     IMAGE                SERVICE    STATUS
+podcast-e2e-api-1        podcast-e2e-api      api        Up 5 seconds (healthy)
+podcast-e2e-postgres-1   postgres:16-alpine   postgres   Up 9 seconds (healthy)
+podcast-e2e-redis-1      redis:7-alpine       redis      Up 9 seconds (healthy)
+```
+
+容器内的 17 个用例全过，日志片段（完整见 `docs/checks/ci-run-47082798163/30-pytest.log`）：
+
+```
+collected 17 items
+[STEP 8] status=published guid=founder-salon-e2e-s01e12-9025c57e pushes=1 distributions=3
+[STEP 12] rollup plays=40 unique=40 seconds=15600 completes=10 rate=25.0 dashboard_ok
+[STEP 13] licence revoked -> episode unpublished, feed item removed, distributions pending_takedown
+items=1 checks=19 errors=0
+RESULT: PASS
+============================= 17 passed in 1.61s ==============================
+```
+
+JUnit 汇总：`errors="0" failures="0" skipped="0" tests="17"`（`docs/checks/ci-junit.xml`）。
+
+入库的 CI 原始件（`docs/checks/ci-run-47082798163/`）：
+
+| 文件 | 内容 |
+| --- | --- |
+| `00-docker-version.txt` | CI 机器上的 docker 与 compose 版本 |
+| `10-build.log` | 镜像构建全过程 |
+| `20-up.log` / `21-ps.txt` | 起栈输出与健康状态 |
+| `22-postgres-version.txt` | 容器内 select version() |
+| `30-pytest.log` / `31-timing.txt` | 容器内测试全过程与计时 |
+| `32-report-files.txt` | 报告文件清单 |
+| `40-compose-logs.txt` | 四个服务的全量日志 |
+| `step-01` … `step-25` | 作业每个步骤的原始日志（含时间戳） |
+
+另附 `docs/checks/ci-report.html`（容器内生成的 HTML 报告）与 `docs/checks/ci-junit.xml`。
 
 ## 六、覆盖矩阵
 

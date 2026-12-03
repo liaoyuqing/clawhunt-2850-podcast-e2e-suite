@@ -1,0 +1,10 @@
+﻿2026-12-03T10:07:43.8889958Z ##[group]Run set -o pipefail
+2026-12-03T10:07:43.8890258Z [36;1mset -o pipefail[0m
+2026-12-03T10:07:43.8890722Z [36;1mdocker compose exec -T postgres psql -U podcast -d podcast -c "select version();" 2>&1 | tee artifacts/22-postgres-version.txt[0m
+2026-12-03T10:07:43.8909666Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T10:07:43.8910016Z ##[endgroup]
+2026-12-03T10:07:43.9716476Z                                          version                                          
+2026-12-03T10:07:43.9717490Z ------------------------------------------------------------------------------------------
+2026-12-03T10:07:43.9718259Z  PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-03T10:07:43.9718699Z (1 row)
+2026-12-03T10:07:43.9718865Z 

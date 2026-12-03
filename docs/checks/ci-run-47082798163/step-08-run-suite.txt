@@ -1,0 +1,91 @@
+﻿2026-12-03T10:07:43.9784984Z ##[group]Run set -o pipefail
+2026-12-03T10:07:43.9785340Z [36;1mset -o pipefail[0m
+2026-12-03T10:07:43.9785588Z [36;1mstart=$(date +%s)[0m
+2026-12-03T10:07:43.9785841Z [36;1mstatus=0[0m
+2026-12-03T10:07:43.9786471Z [36;1mdocker compose run --rm --no-deps tests 2>&1 | tee artifacts/30-pytest.log || status=$?[0m
+2026-12-03T10:07:43.9786858Z [36;1mend=$(date +%s)[0m
+2026-12-03T10:07:43.9787073Z [36;1m{[0m
+2026-12-03T10:07:43.9787324Z [36;1m  echo "suite_exit_code=$status"[0m
+2026-12-03T10:07:43.9787678Z [36;1m  echo "suite_duration_sec=$((end - start))"[0m
+2026-12-03T10:07:43.9788095Z [36;1m  echo "suite_started_at=$(date -u -d @$start +%Y-%m-%dT%H:%M:%SZ)"[0m
+2026-12-03T10:07:43.9788479Z [36;1m  echo "suite_finished_at=$(date -u -d @$end +%Y-%m-%dT%H:%M:%SZ)"[0m
+2026-12-03T10:07:43.9788800Z [36;1m} | tee artifacts/31-timing.txt[0m
+2026-12-03T10:07:43.9789081Z [36;1mexit $status[0m
+2026-12-03T10:07:43.9806882Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T10:07:43.9807317Z ##[endgroup]
+2026-12-03T10:07:44.0958223Z  Container podcast-e2e-tests-run-7111ba71c641 Creating 
+2026-12-03T10:07:44.1200693Z  Container podcast-e2e-tests-run-7111ba71c641 Created 
+2026-12-03T10:07:44.7381913Z ============================= test session starts ==============================
+2026-12-03T10:07:44.7383241Z platform linux -- Python 3.11.18, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.11
+2026-12-03T10:07:44.7396256Z cachedir: .pytest_cache
+2026-12-03T10:07:44.7397320Z metadata: {'Python': '3.11.18', 'Platform': 'Linux-7.0.0-1018-aws-x86_64-with-glibc2.41', 'Packages': {'pytest': '8.3.4', 'pluggy': '1.7.0'}, 'Plugins': {'html': '4.2.0', 'metadata': '3.1.1', 'anyio': '4.16.0'}}
+2026-12-03T10:07:44.7398137Z rootdir: /srv
+2026-12-03T10:07:44.7398579Z configfile: pytest.ini
+2026-12-03T10:07:44.7398888Z testpaths: tests
+2026-12-03T10:07:44.7399239Z plugins: html-4.2.0, metadata-3.1.1, anyio-4.16.0
+2026-12-03T10:07:44.7733264Z collecting ... collected 17 items
+2026-12-03T10:07:44.7733757Z 
+2026-12-03T10:07:45.5625934Z tests/test_e2e_chain.py::test_01_create_program_and_episode 
+2026-12-03T10:07:45.8216050Z [STEP 1] program=0b3f7ce0-e6d5-4f88-95e1-3028090c202b episode=9025c57e-0153-4fea-906e-2fdb3d81c8af status=draft subscriber=created
+2026-12-03T10:07:45.8254036Z PASSED
+2026-12-03T10:07:45.8343512Z tests/test_e2e_chain.py::test_02_add_chapters [STEP 2] chapters=3 coverage_end_sec=600
+2026-12-03T10:07:45.8357516Z PASSED
+2026-12-03T10:07:45.8454842Z tests/test_e2e_chain.py::test_03_upload_audio_to_object_store [STEP 3] storage_key=podcasts/0b3f7ce0-e6d5-4f88-95e1-3028090c202b/9025c57e-0153-4fea-906e-2fdb3d81c8af/master.mp3 size=65536 backend={'backend': 'local', 'root': '/srv/_local/storage'}
+2026-12-03T10:07:45.8464452Z PASSED
+2026-12-03T10:07:45.8652662Z tests/test_e2e_chain.py::test_04_bind_two_guests_and_record_licences [STEP 4] guests=['林见川', '苏念白'] licences=recorded
+2026-12-03T10:07:45.8655118Z PASSED
+2026-12-03T10:07:45.8908247Z tests/test_e2e_chain.py::test_05_import_three_red_flags_and_handle_each [STEP 5] flags_imported=3 open=0 resolved=2 waived=1
+2026-12-03T10:07:45.8913001Z PASSED
+2026-12-03T10:07:45.9040632Z tests/test_e2e_chain.py::test_06_submit_for_staff_review_and_confirm [STEP 6] status=staff_confirmed by=staff-0001
+2026-12-03T10:07:45.9045245Z PASSED
+2026-12-03T10:07:45.9180266Z tests/test_e2e_chain.py::test_07_both_guests_confirm_with_tokens [STEP 7] licences_confirmed=2 open_flags=0
+2026-12-03T10:07:45.9184884Z PASSED
+2026-12-03T10:07:45.9369839Z tests/test_e2e_chain.py::test_08_publish_episode [STEP 8] status=published guid=founder-salon-e2e-s01e12-9025c57e pushes=1 distributions=3
+2026-12-03T10:07:45.9374117Z PASSED
+2026-12-03T10:07:46.0726112Z tests/test_e2e_chain.py::test_09_feed_contains_item_and_validator_passes check root_is_rss = PASS (rss)
+2026-12-03T10:07:46.0727035Z check rss_version_2 = PASS (2.0)
+2026-12-03T10:07:46.0727405Z check channel_present = PASS
+2026-12-03T10:07:46.0727697Z check channel_title = PASS
+2026-12-03T10:07:46.0727973Z check channel_link = PASS
+2026-12-03T10:07:46.0728444Z check channel_description = PASS
+2026-12-03T10:07:46.0728773Z check channel_language = PASS
+2026-12-03T10:07:46.0729072Z check channel_itunes_author = PASS
+2026-12-03T10:07:46.0729385Z check item_count_match = PASS (expected=1 actual=1)
+2026-12-03T10:07:46.0729705Z check items_present = PASS
+2026-12-03T10:07:46.0730316Z check item[0].title = PASS
+2026-12-03T10:07:46.0730721Z check item[0].guid = PASS
+2026-12-03T10:07:46.0731194Z check item[0].guid_unique = PASS (founder-salon-e2e-s01e12-9025c57e)
+2026-12-03T10:07:46.0731712Z check item[0].pubDate_rfc2822 = PASS (Thu, 03 Dec 2026 10:07:45 GMT)
+2026-12-03T10:07:46.0732112Z check item[0].enclosure = PASS
+2026-12-03T10:07:46.0732661Z check item[0].enclosure_url = PASS (http://api:8000/media/podcasts/0b3f7ce0-e6d5-4f88-95e1-3028090c202b/9025c57e-0153-4fea-906e-2fdb3d81c8af/master.mp3)
+2026-12-03T10:07:46.0733247Z check item[0].enclosure_length_int = PASS (65536)
+2026-12-03T10:07:46.0733556Z check item[0].enclosure_type_audio = PASS (audio/mpeg)
+2026-12-03T10:07:46.0733928Z check expected_guid_present = PASS (founder-salon-e2e-s01e12-9025c57e)
+2026-12-03T10:07:46.0734300Z items=1 checks=19 errors=0
+2026-12-03T10:07:46.0734515Z RESULT: PASS
+2026-12-03T10:07:46.0734792Z [STEP 9] feed item present, validate_feed.py exit=0
+2026-12-03T10:07:46.0735067Z PASSED
+2026-12-03T10:07:46.0813568Z tests/test_e2e_chain.py::test_10_subscriber_receives_one_wechat_push [STEP 10] wechat_stub_messages=1 openid=openid-fictional-0001
+2026-12-03T10:07:46.0817593Z PASSED
+2026-12-03T10:07:46.1201896Z tests/test_e2e_chain.py::test_11_ingest_200_listen_events_idempotently [STEP 11] inserted=200 replay_inserted=0 duplicate_rows=200
+2026-12-03T10:07:46.1206486Z PASSED
+2026-12-03T10:07:46.1360697Z tests/test_e2e_chain.py::test_12_daily_rollup_feeds_dashboard [STEP 12] rollup plays=40 unique=40 seconds=15600 completes=10 rate=25.0 dashboard_ok
+2026-12-03T10:07:46.1364195Z PASSED
+2026-12-03T10:07:46.1575622Z tests/test_e2e_chain.py::test_13_revoke_licence_takes_episode_down [STEP 13] licence revoked -> episode unpublished, feed item removed, distributions pending_takedown
+2026-12-03T10:07:46.1580463Z PASSED
+2026-12-03T10:07:46.2084791Z tests/test_negative_cases.py::test_publish_requires_every_guest_licence [NEG 1] publish blocked codes=['LICENSE_NOT_CONFIRMED'] pending_guest=e16ae52d-35f9-491f-a219-de4e4d583f9d
+2026-12-03T10:07:46.2089930Z PASSED
+2026-12-03T10:07:46.2753642Z tests/test_negative_cases.py::test_publish_requires_open_flags_cleared [NEG 2] open flag blocks publish; after resolving the same episode publishes
+2026-12-03T10:07:46.2758718Z PASSED
+2026-12-03T10:07:46.2984264Z tests/test_negative_cases.py::test_expired_confirmation_token_returns_410 [NEG 3] expired token -> 410 TOKEN_EXPIRED; valid token still confirms
+2026-12-03T10:07:46.2988242Z PASSED
+2026-12-03T10:07:46.3088861Z tests/test_negative_cases.py::test_staff_endpoints_reject_missing_identity [NEG 4] anonymous 401, non-reviewer role 403
+2026-12-03T10:07:46.3529269Z PASSED
+2026-12-03T10:07:46.3529522Z 
+2026-12-03T10:07:46.3529968Z -------------------- generated xml file: /reports/junit.xml --------------------
+2026-12-03T10:07:46.3530429Z -------------- Generated html report: file:///reports/report.html --------------
+2026-12-03T10:07:46.3530815Z ============================== 17 passed in 1.61s ==============================
+2026-12-03T10:07:46.5178572Z suite_exit_code=0
+2026-12-03T10:07:46.5178943Z suite_duration_sec=3
+2026-12-03T10:07:46.5184109Z suite_started_at=2026-12-03T10:07:43Z
+2026-12-03T10:07:46.5203509Z suite_finished_at=2026-12-03T10:07:46Z

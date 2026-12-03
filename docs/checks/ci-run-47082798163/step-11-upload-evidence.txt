@@ -1,0 +1,27 @@
+﻿2026-12-03T10:07:46.6022830Z ##[group]Run actions/upload-artifact@v4
+2026-12-03T10:07:46.6023127Z with:
+2026-12-03T10:07:46.6023337Z   name: e2e-evidence
+2026-12-03T10:07:46.6023593Z   path: artifacts
+reports
+
+2026-12-03T10:07:46.6023853Z   if-no-files-found: error
+2026-12-03T10:07:46.6024255Z   compression-level: 6
+2026-12-03T10:07:46.6024528Z   overwrite: false
+2026-12-03T10:07:46.6024745Z   include-hidden-files: false
+2026-12-03T10:07:46.6025018Z ##[endgroup]
+2026-12-03T10:07:46.7312892Z (node:3471) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T10:07:46.7313756Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T10:07:46.7406449Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-03T10:07:46.7408358Z The least common ancestor is /home/runner/work/clawhunt-2850-podcast-e2e-suite/clawhunt-2850-podcast-e2e-suite. This will be the root directory of the artifact
+2026-12-03T10:07:46.7409327Z With the provided path, there will be 11 files uploaded
+2026-12-03T10:07:46.7411822Z Artifact name is valid!
+2026-12-03T10:07:46.7412463Z Root directory input is valid!
+2026-12-03T10:07:47.1472574Z Beginning upload of artifact content to blob storage
+2026-12-03T10:07:47.3016604Z (node:3471) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-03T10:07:47.7132737Z Uploaded bytes 21552
+2026-12-03T10:07:47.8036567Z Finished uploading artifact content to blob storage!
+2026-12-03T10:07:47.8037629Z SHA256 digest of uploaded artifact zip is da5a66e3dfc33dada1d45f88dcca1350ce1b1a992b86353a1ec6f8d7ee2f67c9
+2026-12-03T10:07:47.8039008Z Finalizing artifact upload
+2026-12-03T10:07:48.2126561Z Artifact e2e-evidence.zip successfully finalized. Artifact ID 15706772277
+2026-12-03T10:07:48.2127581Z Artifact e2e-evidence has been successfully uploaded! Final size is 21552 bytes. Artifact ID is 15706772277
+2026-12-03T10:07:48.2132008Z Artifact download URL: https://github.com/liaoyuqing/clawhunt-2850-podcast-e2e-suite/actions/runs/47082798163/artifacts/15706772277
