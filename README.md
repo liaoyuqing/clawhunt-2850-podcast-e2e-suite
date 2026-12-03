@@ -127,15 +127,19 @@ schema 整个 DROP 掉，不污染库里的其他对象。
   用例除了看接口返回值，还会在测试进程里用 boto3 直接 `head_object` + `list_objects_v2`
   复核「对象确实落在桶里」，不只看被测服务怎么说。没有容器的场合把 `STORAGE_BACKEND` 留成
   `local`（默认），走 `STORAGE_DIR` 目录，代码同一条路径。
-- **对象存储镜像是可替换的变量，但永远是 MinIO 服务本身。** compose 写的是
-  `${MINIO_IMAGE:-bitnamilegacy/minio:latest}`。选这个 tag 不是偏好，是抓取实测的结果：
+- **对象存储镜像是可替换的变量，但永远是 MinIO 服务本身，且已钉到摘要。** compose 写的是
+  `${MINIO_IMAGE:-bitnamilegacy/minio@sha256:451fe6858cb7...}`（完整摘要见 compose 文件本身），
+  不用 `latest`：latest 会随上游漂移，同一份代码两次跑可能测的不是同一个镜像。CI 里另有一
+  「Object store image digest」步骤把实际拉到的 `RepoDigests` 打印并存成
+  `artifacts/05-minio-digest.txt`，证明跑的就是钉住的那个摘要。选这个镜像不是偏好，是抓取实测的结果：
   交付时点 `minio/minio`（Docker Hub）返回 `pull access denied`、`quay.io/minio/minio`
   返回 401、`bitnami/minio` 返回 not found、官方二进制源 `dl.min.io` 返回 410，
   只有 `bitnamilegacy/minio`（Bitnami 归档的 MinIO 构建）能匿名拉通——它的日志是
   MinIO 自己的 `cmd/xl-storage.go`、`API: SYSTEM.storage`，容器里 `mc ready local`
   直接回 `The cluster 'local' is ready`，所以被测的仍是 MinIO 服务，不是别的 S3 模拟器。
   探测明细在 `docs/checks/ci-run-47101878694/04-image-resolve.log`。若你的环境能拉到官方镜像，
-  或者有自建 registry 的同一镜像，把 `MINIO_IMAGE` 覆盖成它即可，compose 与用例都不用改。
+  或者有自建 registry 的同一镜像，把 `MINIO_IMAGE` 覆盖成它（建议同样带 @sha256 摘要）即可，
+  compose 与用例都不用改。
 
 ## 已知边界
 

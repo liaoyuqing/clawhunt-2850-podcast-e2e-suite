@@ -137,7 +137,10 @@ api 用 `depends_on: condition: service_healthy` 等前三个都健康才起，`
 报告通过卷挂载回宿主机的 `reports/`。本机离线跑时把 `STORAGE_BACKEND` 留成 `local`，
 对象落到 `STORAGE_DIR` 目录，用例逻辑不变。
 
-对象存储的镜像写的是 `${MINIO_IMAGE:-bitnamilegacy/minio:latest}`。这个默认值来自实测而不是偏好：
+对象存储的镜像写的是 `${MINIO_IMAGE:-bitnamilegacy/minio@sha256:451fe6858cb7...}`，即钉到具体摘要
+而不是 `latest`——latest 会随上游漂移，钉摘要才能保证「同一份代码测的是同一个镜像」。
+CI 的「Object store image digest」步骤把实际拉到的 `RepoDigests` 打印并存进
+`artifacts/05-minio-digest.txt`，可与 compose 里的引用逐字对照。这个默认值来自实测而不是偏好：
 交付时点 `minio/minio`（Docker Hub）返回 `pull access denied`、`quay.io/minio/minio` 返回 401、
 `bitnami/minio` 返回 not found、官方二进制源 `dl.min.io` 返回 410，只有 `bitnamilegacy/minio`
 能匿名拉通。它跑起来就是 MinIO 服务本身——日志是 `cmd/xl-storage.go` 与 `API: SYSTEM.storage`，

@@ -22,7 +22,7 @@ services:
       retries: 30
 
   minio:
-    image: ${MINIO_IMAGE:-bitnamilegacy/minio:latest}
+    image: ${MINIO_IMAGE:-bitnamilegacy/minio@sha256:451fe6858cb770cc9d0e77ba811ce287420f781c7c1b806a386f6896471a349c}
     user: "0:0"
     command: ["server", "/data", "--console-address", ":9001"]
     environment:

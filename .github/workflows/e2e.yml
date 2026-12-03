@@ -39,6 +39,17 @@ jobs:
           echo "pull_result=failed" | tee -a artifacts/05-pull.log
           exit 1
 
+      - name: Object store image digest
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            echo "== image reference in compose =="
+            docker compose config | grep -m1 'image:.*minio'
+            echo "== repo digest actually pulled =="
+            docker image inspect --format "{{index .RepoDigests 0}}" bitnamilegacy/minio
+          } 2>&1 | tee artifacts/05-minio-digest.txt
+
       - name: Build images
         shell: bash
         run: |
