@@ -1,0 +1,57 @@
+postgres-1  | The files belonging to this database system will be owned by user "postgres".
+postgres-1  | This user must also own the server process.
+postgres-1  | 
+postgres-1  | The database cluster will be initialized with locale "en_US.utf8".
+redis-1     | 1:C 03 Dec 2026 12:04:34.220 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+redis-1     | 1:C 03 Dec 2026 12:04:34.220 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1     | 1:C 03 Dec 2026 12:04:34.220 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+redis-1     | 1:C 03 Dec 2026 12:04:34.220 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+redis-1     | 1:M 03 Dec 2026 12:04:34.221 * monotonic clock: POSIX clock_gettime
+redis-1     | 1:M 03 Dec 2026 12:04:34.222 * Running mode=standalone, port=6379.
+redis-1     | 1:M 03 Dec 2026 12:04:34.222 * Server initialized
+redis-1     | 1:M 03 Dec 2026 12:04:34.222 * Ready to accept connections tcp
+minio-1     | [38;5;6m [38;5;5m12:04:34.20 [0m[38;5;2mINFO [0m ==> 
+minio-1     | [38;5;6m [38;5;5m12:04:34.20 [0m[38;5;2mINFO [0m ==> [1mWelcome to the Bitnami minio container[0m
+postgres-1  | The default database encoding has accordingly been set to "UTF8".
+minio-1     | [38;5;6m [38;5;5m12:04:34.20 [0m[38;5;2mINFO [0m ==> Subscribe to project updates by watching [1mhttps://github.com/bitnami/containers[0m
+minio-1     | [38;5;6m [38;5;5m12:04:34.20 [0m[38;5;2mINFO [0m ==> Did you know there are enterprise versions of the Bitnami catalog? For enhanced secure software supply chain features, unlimited pulls from Docker, LTS support, or application customization, see Bitnami Premium or Tanzu Application Catalog. See https://www.arrow.com/globalecs/na/vendors/bitnami/ for more information.
+minio-1     | 
+postgres-1  | The default text search configuration will be set to "english".
+postgres-1  | 
+postgres-1  | Data page checksums are disabled.
+postgres-1  | 
+postgres-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgres-1  | creating subdirectories ... ok
+postgres-1  | selecting dynamic shared memory implementation ... posix
+minio-1     | [38;5;6m [38;5;5m12:04:34.21 [0m[38;5;2mINFO [0m ==> 
+minio-1     | 
+minio-1     | API: SYSTEM.storage
+minio-1     | Time: 12:04:34 UTC 12/03/2026
+minio-1     | Error: unable to rename (/data/.minio.sys/tmp -> /data/.minio.sys/tmp-old/8c20ff61-5fc0-41c8-9565-e984dbbe89a6) file access denied, drive may be faulty, please investigate (*fmt.wrapError)
+minio-1     |        7: internal/logger/logger.go:271:logger.LogIf()
+minio-1     |        6: cmd/logging.go:156:cmd.storageLogIf()
+minio-1     |        5: cmd/prepare-storage.go:89:cmd.bgFormatErasureCleanupTmp()
+minio-1     |        4: cmd/xl-storage.go:272:cmd.newXLStorage()
+minio-1     |        3: cmd/object-api-common.go:63:cmd.newStorageAPI()
+minio-1     |        2: cmd/format-erasure.go:571:cmd.initStorageDisksWithErrors.func1()
+minio-1     |        1: github.com/minio/pkg/v3@v3.1.3/sync/errgroup/errgroup.go:123:errgroup.(*Group).Go.func1()
+minio-1     | 
+minio-1     | API: SYSTEM.storage
+minio-1     | Time: 12:04:34 UTC 12/03/2026
+minio-1     | Error: unable to create (/data/.minio.sys/tmp) file access denied, drive may be faulty, please investigate (*fmt.wrapError)
+minio-1     |        7: internal/logger/logger.go:271:logger.LogIf()
+minio-1     |        6: cmd/logging.go:156:cmd.storageLogIf()
+minio-1     |        5: cmd/prepare-storage.go:96:cmd.bgFormatErasureCleanupTmp()
+minio-1     |        4: cmd/xl-storage.go:272:cmd.newXLStorage()
+minio-1     |        3: cmd/object-api-common.go:63:cmd.newStorageAPI()
+minio-1     |        2: cmd/format-erasure.go:571:cmd.initStorageDisksWithErrors.func1()
+minio-1     |        1: github.com/minio/pkg/v3@v3.1.3/sync/errgroup/errgroup.go:123:errgroup.(*Group).Go.func1()
+minio-1     | FATAL Unable to initialize backend: file access denied
+postgres-1  | selecting default max_connections ... 100
+postgres-1  | selecting default shared_buffers ... 128MB
+postgres-1  | selecting default time zone ... UTC
+postgres-1  | creating configuration files ... ok
+postgres-1  | running bootstrap script ... ok
+postgres-1  | sh: locale: not found
+postgres-1  | 2026-12-03 12:04:34.538 UTC [35] WARNING:  no usable system locales were found
+postgres-1  | performing post-bootstrap initialization ... ok

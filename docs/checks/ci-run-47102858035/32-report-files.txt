@@ -1,0 +1,18 @@
+artifacts:
+total 64
+-rw-r--r-- 1 runner runner   800 Dec  3 12:09 00-docker-version.txt
+-rw-r--r-- 1 runner runner  4745 Dec  3 12:09 05-pull.log
+-rw-r--r-- 1 runner runner 20023 Dec  3 12:10 10-build.log
+-rw-r--r-- 1 runner runner  1378 Dec  3 12:10 20-up.log
+-rw-r--r-- 1 runner runner   713 Dec  3 12:10 21-ps.txt
+-rw-r--r-- 1 runner runner   281 Dec  3 12:10 22-postgres-version.txt
+-rw-r--r-- 1 runner runner   258 Dec  3 12:10 23-minio-health.txt
+-rw-r--r-- 1 runner runner   515 Dec  3 12:10 24-minio-objects.txt
+-rw-r--r-- 1 runner runner  4347 Dec  3 12:10 30-pytest.log
+-rw-r--r-- 1 runner runner   116 Dec  3 12:10 31-timing.txt
+-rw-r--r-- 1 runner runner     0 Dec  3 12:10 32-report-files.txt
+
+reports:
+total 48
+-rw-r--r-- 1 root root  1920 Dec  3 12:10 junit.xml
+-rw-r--r-- 1 root root 42327 Dec  3 12:10 report.html

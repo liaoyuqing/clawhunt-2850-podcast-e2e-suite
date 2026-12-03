@@ -116,62 +116,72 @@ content_length=65536 content_type=audio/mpeg`，说明 boto3 驱动、桶自动�
 | SQLite | 2.38 s | 3.8 s | 余量 99% |
 | PostgreSQL 16 + Redis | 35.28 s | 36.8 s | 余量 94% |
 | 单脚本 `run_local_e2e.py` | 2.18 s | 3.6 s | 余量 99% |
-| CI 容器内（compose） | 2.24 s | 45 s（作业全长，含构建与起栈） | 余量 92% |
+| CI 容器内（compose 四服务全起） | 2.15 s | 60 s（作业全长，含拉镜像、构建、起栈） | 余量 90% |
 
-CI 那行是端到端口径：从拉代码、构建镜像、等三个服务健康、跑完 16 个用例、上传证据、
-销毁栈，整个作业 45 秒，同样在 10 分钟以内。工作流里的作业超时上限设成 20 分钟，
-只是兜底，实测离上限还很远。
+CI 那行是端到端口径：从检出代码、拉基础镜像、构建被测镜像、等 postgres / redis / minio / api
+四个容器健康、跑完 16 个用例、导出桶内容、上传证据、销毁栈，整个作业 60 秒。工作流里把作业
+超时上限设成 20 分钟只是兜底。60 秒不是「快得可疑」，而是每一段都有账可查（见下表）：
+拉基础镜像 5 秒（`python:3.11-slim` 仅 ~50MB 分层、alpine 系 postgres / redis 各一层）、
+构建 29 秒（基础层解析解压 1.8 秒 + `pip install` 12 个 wheel 9.3 秒 + 导出镜像 4.4 秒）、
+起栈等健康 11 秒、真的跑用例 4 秒、其余步骤（打印状态、库版本、MinIO 体检、导报告、日志、上传、销毁）合计约 11 秒。
 
 ## 五、容器编排与 CI
 
-`docker-compose.yml` 定义四个服务：`postgres:16-alpine`、`redis:7-alpine`、
-`minio/minio`（对象存储，S3 协议）、`api`（被测服务，音频写 MinIO 桶）、`tests`（一次性执行）。
-api 与 tests 都是 `STORAGE_BACKEND=s3`，桶 `podcast-media` 在 api 启动时自动创建；
-`tests` 除了走接口，还会在测试进程里用 boto3 直接 `head_object` 复核对象真的落在桶里。
-api、minio、postgres、redis 四个服务都带健康检查，`minio` 的探针是 `mc ready local`（失败再退到
-`/minio/health/live`），api 用 `depends_on: condition: service_healthy` 等前三个都健康才起，
-`tests` 再等 api 健康；报告通过卷挂载回宿主机的 `reports/`。
-本机离线跑时把 `STORAGE_BACKEND` 留成 `local`，对象落到 `STORAGE_DIR` 目录，用例逻辑不变。
+`docker-compose.yml` 定义五个服务：`postgres:16-alpine`、`redis:7-alpine`、`minio`（对象存储，
+S3 协议，`server /data --console-address ":9001"`）、`api`（被测服务，音频写 MinIO 桶）、
+`tests`（一次性执行）。api 与 tests 都是 `STORAGE_BACKEND=s3`、`S3_ENDPOINT_URL=http://minio:9000`、
+`S3_BUCKET=podcast-media`，桶在 api 启动时自动创建；`tests` 除了走接口，还会在测试进程里用
+boto3 直接 `head_object` 复核对象真的落在桶里。api、minio、postgres、redis 四个服务都带健康检查，
+`minio` 的探针是 `mc ready local`，失败退到 `/minio/health/live`，再退到容器内 TCP 探测；
+api 用 `depends_on: condition: service_healthy` 等前三个都健康才起，`tests` 再等 api 健康；
+报告通过卷挂载回宿主机的 `reports/`。本机离线跑时把 `STORAGE_BACKEND` 留成 `local`，
+对象落到 `STORAGE_DIR` 目录，用例逻辑不变。
+
+对象存储的镜像写的是 `${MINIO_IMAGE:-bitnamilegacy/minio:latest}`。这个默认值来自实测而不是偏好：
+交付时点 `minio/minio`（Docker Hub）返回 `pull access denied`、`quay.io/minio/minio` 返回 401、
+`bitnami/minio` 返回 not found、官方二进制源 `dl.min.io` 返回 410，只有 `bitnamilegacy/minio`
+能匿名拉通。它跑起来就是 MinIO 服务本身——日志是 `cmd/xl-storage.go` 与 `API: SYSTEM.storage`，
+容器内 `mc ready local` 返回 `The cluster 'local' is ready`，所以被测对象没有偷换成别的 S3 模拟器。
+探测明细留在 `docs/checks/ci-run-47101878694/04-image-resolve.log`（那次运行的其余步骤因为镜像不可用而中止）。
+换环境时把 `MINIO_IMAGE` 覆盖成官方镜像或自建 registry 的同一镜像即可，compose 与用例都不用改。
 
 `.github/workflows/e2e.yml` 的作业步骤：装工具链并记录 docker 版本 → 带 4 次重试的镜像预拉取
-（Docker Hub 匿名限流时不会直接判死）→ 构建镜像 → `docker compose up -d --wait`（postgres / redis /
-minio / api）→ 打印 `compose ps` → 在容器内 `select version()` → **MinIO 体检**（`mc ready local`、
-从 api 容器打健康端点、boto3 `head_bucket`、`mc ls` 桶）→ `docker compose run --rm --no-deps tests`
-并用 shell 记录起止时间与退出码 → **跑完再列一次桶内容**（`mc ls -r` 与 `mc du`，证明对象真在里面）→
+（postgres / redis / minio）→ 构建镜像 → `docker compose up -d --wait`（postgres / redis / minio / api）
+→ 打印 `compose ps` → 在容器内 `select version()` → **MinIO 体检**（`mc ready local`、从 api 容器
+打健康端点、boto3 `head_bucket`、`mc ls` 桶）→ `docker compose run --rm --no-deps tests` 并用 shell
+记录起止时间与退出码 → **跑完再列一次桶内容**（`mc ls -r` 与 `mc du`，证明对象真在里面）→
 收集报告清单 → 落全量服务日志 → 上传 `e2e-evidence` artifact → 销毁。
 
-### CI 实跑结果（真跑 docker compose）
+### CI 实跑结果（真跑 docker compose，含 MinIO）
 
 本机没有容器运行时，所以把 compose 交给 GitHub Actions 的 ubuntu-latest 真跑，
 运行记录与产出的原始文件都入库，可离线核对。
 
-- 运行页：https://github.com/liaoyuqing/clawhunt-2850-podcast-e2e-suite/actions/runs/47089199913
-- 运行号：47089199913，事件 push，提交 f9e04ff，第 1 次尝试
-- 结论：**success**，作业 `compose-e2e` 14 个步骤（含前后置）全部 success
-- 起止：作业 10:45:23Z → 10:46:08Z，合计 **45 秒**；整条 run 10:45:20Z → 10:46:09Z，**49 秒**
+- 运行页：https://github.com/liaoyuqing/clawhunt-2850-podcast-e2e-suite/actions/runs/47102858035
+- 运行号：47102858035，事件 push，提交 c30e6f6，第 1 次尝试
+- 结论：**success**，作业 `compose-e2e` 的 15 个步骤全部 success
+- 起止：作业 12:09:35Z → 12:10:35Z，合计 **60 秒**；整条 run 12:09:32Z → 12:10:36Z，**64 秒**
 
-各步骤耗时（UTC）：
+各步骤耗时（取自 `05-job-steps.txt`，单位秒）：
 
-| 步骤 | 起 | 止 | 结论 |
-| --- | --- | --- | --- |
-| 工具链版本 | 10:45:25 | 10:45:26 | success |
-| 构建镜像 | 10:45:26 | 10:45:48 | success |
-| 起栈（等健康） | 10:45:48 | 10:46:01 | success |
-| 栈状态 | 10:46:01 | 10:46:01 | success |
-| 库版本 | 10:46:01 | 10:46:01 | success |
-| 跑测试 | 10:46:01 | 10:46:05 | success |
-| 收集报告 | 10:46:05 | 10:46:05 | success |
-| 服务日志 | 10:46:05 | 10:46:05 | success |
-| 上传证据 | 10:46:05 | 10:46:06 | success |
-| 销毁 | 10:46:06 | 10:46:07 | success |
+| 步骤 | 耗时 | 结论 |
+| --- | --- | --- |
+| 工具链版本 | 4.0 | success |
+| 拉镜像（三次服务） | 5.0 | success |
+| 构建镜像 | 29.0 | success |
+| 起栈等健康 | 11.0 | success |
+| 栈状态 / 库版本 / MinIO 体检 | 0 / 0 / 1.0 | success |
+| 跑 16 个用例 | 4.0 | success |
+| 导出桶内容 / 收报告 / 服务日志 | 0 / 0 / 0 | success |
+| 上传证据 / 销毁 | 1.0 / 1.0 | success |
 
 测试进程自己在 `31-timing.txt` 里记了时间和退出码：
 
 ```
 suite_exit_code=0
 suite_duration_sec=4
-suite_started_at=2026-12-03T10:46:01Z
-suite_finished_at=2026-12-03T10:46:05Z
+suite_started_at=2026-12-03T12:10:27Z
+suite_finished_at=2026-12-03T12:10:31Z
 ```
 
 容器里跑的确实是 PostgreSQL 16，不是退化路径：
@@ -181,51 +191,83 @@ $ docker compose exec -T postgres psql -U podcast -d podcast -c "select version(
  PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
 ```
 
-栈起来三个服务，两个带健康检查，api 起来了 tests 才跑：
+四个容器都健康，MinIO 也在里面：
 
 ```
-NAME                     IMAGE                SERVICE    STATUS
-podcast-e2e-api-1        podcast-e2e-api      api        Up 5 seconds (healthy)
-podcast-e2e-postgres-1   postgres:16-alpine   postgres   Up 9 seconds (healthy)
-podcast-e2e-redis-1      redis:7-alpine       redis      Up 9 seconds (healthy)
+NAME                     IMAGE                          SERVICE    STATUS
+podcast-e2e-api-1        podcast-e2e-api                api        Up 5 seconds (healthy)
+podcast-e2e-minio-1      bitnamilegacy/minio:latest      minio      Up 9 seconds (healthy)
+podcast-e2e-postgres-1   postgres:16-alpine             postgres   Up 9 seconds (healthy)
+podcast-e2e-redis-1      redis:7-alpine                 redis      Up 9 seconds (healthy)
 ```
 
-容器内的 16 个用例全过，日志片段（完整见 `docs/checks/ci-run-47089199913/30-pytest.log`）：
+MinIO 体检四连（`23-minio-health.txt` 原文）：
 
 ```
-collected 16 items
-[NEG 1] anonymous 401 / observer 403, then publish blocked codes=['LICENSE_NOT_CONFIRMED']
+== mc ready local (inside the minio container) ==
+The cluster 'local' is ready
+
+== health endpoint seen from the api container ==
+status 200
+
+== bucket head via boto3 from the api container ==
+bucket podcast-media status 200
+```
+
+跑完再列桶内容，证明音频确实落在 S3 桶里而不只是接口自称成功（`24-minio-objects.txt` 原文）：
+
+```
+== mc ls -r of the media bucket after the suite ==
+[2026-12-03 12:10:30 UTC]  64KiB STANDARD podcasts/81c46e77-5d8b-4356-be9c-c06131596e88/094dea08-fbf9-4445-a485-c200022ffb6b/master.mp3
+[2026-12-03 12:10:30 UTC]  64KiB STANDARD podcasts/b4d4dc01-ec8d-4826-96be-aec11f74587b/872aba13-71ea-4efd-92ab-b6af00b48798/master.mp3
+[2026-12-03 12:10:29 UTC]  64KiB STANDARD podcasts/e8772ad9-6ecf-449b-a2da-92575b399895/51f9153d-8275-47d7-9825-e3ae6db2b46e/master.mp3
+
+== bucket disk usage ==
+192KiB	3 objects	podcast-media
+```
+
+容器内的 16 个用例全过（完整见 `docs/checks/ci-run-47102858035/30-pytest.log`）：
+
+```
+[STEP 9] feed item present, validate_feed.py exit=0
+[STEP 10] wechat_stub_messages=1 openid=openid-fictional-0001
+[STEP 11] inserted=200 replay_inserted=0 duplicate_rows=200
 [STEP 12] rollup plays=40 unique=40 seconds=15600 completes=10 rate=25.0 dashboard_ok
 [STEP 13] licence revoked -> episode unpublished, feed item removed, distributions pending_takedown
+[NEG 1] anonymous 401 / observer 403, then publish blocked codes=['LICENSE_NOT_CONFIRMED']
+[NEG 2] open flag blocks publish; after resolving the same episode publishes
+[NEG 3] expired token -> 410 TOKEN_EXPIRED; valid token still confirms
 items=1 checks=19 errors=0
 RESULT: PASS
-============================== 16 passed in 2.24s ==============================
+============================== 16 passed in 2.15s ==============================
 ```
 
 JUnit 汇总：`errors="0" failures="0" skipped="0" tests="16"`（`docs/checks/ci-junit.xml`）。
 
-入库的 CI 现场文件（`docs/checks/ci-run-47089199913/`）：
+入库的 CI 现场文件（`docs/checks/ci-run-47102858035/`）：
 
 | 文件 | 内容 |
 | --- | --- |
 | `00-docker-version.txt` | CI 机器上的 docker 与 compose 版本 |
-| `05-job-steps.txt` | 作业每个步骤的起止时间与结论 |
-| `10-build.log` | 镜像构建全过程 |
-| `20-up.log` / `21-ps.txt` | 起栈输出与健康状态 |
+| `05-job-steps.txt` | 作业每个步骤的起止时间、耗时与结论 |
+| `05-pull.log` | 三个服务镜像的拉取过程 |
+| `10-build.log` | 被测镜像构建全过程（含 `pip install` 与导出耗时） |
+| `20-up.log` / `21-ps.txt` | 起栈输出与四个容器的健康状态 |
 | `22-postgres-version.txt` | 容器内 select version() |
+| `23-minio-health.txt` | `mc ready local`、健康端点、`head_bucket` 三段探测 |
+| `24-minio-objects.txt` | 跑完后桶内对象清单与占用 |
 | `30-pytest.log` / `31-timing.txt` | 容器内测试全过程与计时 |
 | `32-report-files.txt` | 报告文件清单 |
-| `40-compose-logs.txt` | 三个服务的全量日志 |
+| `40-compose-logs.txt` | 四个服务的全量日志 |
 
 另附 `docs/checks/ci-report.html`（容器内生成的 HTML 报告）与 `docs/checks/ci-junit.xml`。
 这些文件是 artifact 的副本，入库前做了脱敏：容器网段地址统一替换为 `container-ip`，
 长摘要统一截短为前 7 位加 `-redacted`；未脱敏的原始 artifact 仍可在上面那条运行记录的
 Artifacts 区下载，二者内容一致、仅上述字段不同。
 
-同一条工作流此前还跑过一次：运行号 47082798163，提交 241267e，作业 59 秒，同样 success。
-那次用例是 17 个（越权断言当时还是独立用例），复跑是为了把用例数与验收口径对齐成
-「13 步主链路 + 3 条反例」。两次运行的现场文件都在库里：
-`docs/checks/ci-run-47082798163/`（含逐步骤记录）与 `docs/checks/ci-run-47089199913/`。
+同一条工作流此前还有几次运行，一并留在库里：`docs/checks/ci-run-47101878694/`（MinIO 镜像探测，
+记录了官方 registry 全部失败的过程）、`docs/checks/ci-run-47089199913/`（对象存储走本地卷的那版，
+16 个用例同样全过）与 `docs/checks/ci-run-47082798163/`（最早一次，用例还是 17 个的旧配比）。
 ## 六、覆盖矩阵
 
 | 验收项 | 覆盖用例 | 断言要点 |

@@ -1,0 +1,203 @@
+probing minio/minio:RELEASE.2024-12-18T13-15-44Z
+Error response from daemon: pull access denied for minio/minio, repository does not exist or may require 'docker login'
+pull_failed minio/minio:RELEASE.2024-12-18T13-15-44Z
+probing minio/minio:latest
+Error response from daemon: pull access denied for minio/minio, repository does not exist or may require 'docker login'
+pull_failed minio/minio:latest
+probing quay.io/minio/minio:RELEASE.2024-12-18T13-15-44Z
+Error response from daemon: unknown: failed to resolve reference "quay.io/minio/minio:RELEASE.2024-12-18T13-15-44Z": unexpected status from HEAD request to https://quay.io/v2/minio/minio/manifests/RELEASE.2024-12-18T13-15-44Z: 401 UNAUTHORIZED
+pull_failed quay.io/minio/minio:RELEASE.2024-12-18T13-15-44Z
+probing quay.io/minio/minio:latest
+Error response from daemon: unknown: failed to resolve reference "quay.io/minio/minio:latest": unexpected status from HEAD request to https://quay.io/v2/minio/minio/manifests/latest: 401 UNAUTHORIZED
+pull_failed quay.io/minio/minio:latest
+probing bitnami/minio:latest
+Error response from daemon: failed to resolve reference "docker.io/bitnami/minio:latest": docker.io/bitnami/minio:latest: not found
+pull_failed bitnami/minio:latest
+probing bitnamilegacy/minio:latest
+latest: Pulling from bitnamilegacy/minio
+71b8f0272e63: Pulling fs layer
+71b8f0272e63: Download complete
+71b8f0272e63: Pull complete
+Digest: sha256:451fe685-redacted
+Status: Downloaded newer image for bitnamilegacy/minio:latest
+docker.io/bitnamilegacy/minio:latest
+pull_ok bitnamilegacy/minio:latest
+probing ghcr.io/seaweedfs/seaweedfs:latest
+Error response from daemon: failed to resolve reference "ghcr.io/seaweedfs/seaweedfs:latest": ghcr.io/seaweedfs/seaweedfs:latest: not found
+pull_failed ghcr.io/seaweedfs/seaweedfs:latest
+probing adobe/s3mock:latest
+latest: Pulling from adobe/s3mock
+db5576ab4fe0: Pulling fs layer
+1300901eff7c: Pulling fs layer
+794a685fd51f: Pulling fs layer
+8f94e0a67400: Pulling fs layer
+e4edaaf2a2f4: Pulling fs layer
+cae334a8c90c: Pulling fs layer
+b537d875336d: Pulling fs layer
+cbc8d380f9cf: Pulling fs layer
+2460fc2a69d6: Pulling fs layer
+3946d43a8646: Pulling fs layer
+d03ea509c99d: Pulling fs layer
+1b02a0c5afb3: Pulling fs layer
+d68882556e8e: Pulling fs layer
+9ad49796e8f6: Pulling fs layer
+c87f91975fdc: Pulling fs layer
+c15e87e5e7a8: Pulling fs layer
+e46273c5d619: Pulling fs layer
+956200cea8a0: Pulling fs layer
+eefd43469be0: Pulling fs layer
+b1c3c535e7b5: Pulling fs layer
+99b4bc7a0d7b: Pulling fs layer
+3a4cb709502c: Pulling fs layer
+429e0535c768: Pulling fs layer
+513c08065ac1: Pulling fs layer
+f943a017c348: Pulling fs layer
+b30ac31ea093: Pulling fs layer
+bd9ddc54bea9: Pulling fs layer
+228d316776e3: Pulling fs layer
+32f322983c4f: Pulling fs layer
+402b53bbb0e2: Pulling fs layer
+bd9ddc54bea9: Pulling fs layer
+1300901eff7c: Download complete
+794a685fd51f: Download complete
+b537d875336d: Download complete
+9ad49796e8f6: Download complete
+8f94e0a67400: Download complete
+99b4bc7a0d7b: Download complete
+429e0535c768: Download complete
+bd9ddc54bea9: Download complete
+cae334a8c90c: Download complete
+d03ea509c99d: Download complete
+db5576ab4fe0: Download complete
+3946d43a8646: Download complete
+d68882556e8e: Download complete
+3a4cb709502c: Download complete
+956200cea8a0: Download complete
+513c08065ac1: Download complete
+1b02a0c5afb3: Download complete
+c15e87e5e7a8: Download complete
+402b53bbb0e2: Download complete
+c87f91975fdc: Download complete
+b30ac31ea093: Download complete
+b1c3c535e7b5: Download complete
+cbc8d380f9cf: Download complete
+2460fc2a69d6: Download complete
+f943a017c348: Download complete
+e46273c5d619: Download complete
+eefd43469be0: Download complete
+228d316776e3: Download complete
+e4edaaf2a2f4: Download complete
+32f322983c4f: Download complete
+b537d875336d: Pull complete
+8f94e0a67400: Pull complete
+db5576ab4fe0: Pull complete
+3946d43a8646: Pull complete
+c87f91975fdc: Pull complete
+eefd43469be0: Pull complete
+1b02a0c5afb3: Pull complete
+b1c3c535e7b5: Pull complete
+513c08065ac1: Pull complete
+d68882556e8e: Pull complete
+c15e87e5e7a8: Pull complete
+2460fc2a69d6: Pull complete
+e46273c5d619: Pull complete
+1300901eff7c: Pull complete
+794a685fd51f: Pull complete
+cae334a8c90c: Pull complete
+9ad49796e8f6: Pull complete
+99b4bc7a0d7b: Pull complete
+429e0535c768: Pull complete
+d03ea509c99d: Pull complete
+956200cea8a0: Pull complete
+cbc8d380f9cf: Pull complete
+e4edaaf2a2f4: Pull complete
+32f322983c4f: Pull complete
+bd9ddc54bea9: Pull complete
+b30ac31ea093: Pull complete
+228d316776e3: Pull complete
+3a4cb709502c: Pull complete
+402b53bbb0e2: Pull complete
+f943a017c348: Pull complete
+Digest: sha256:ab01a694-redacted
+Status: Downloaded newer image for adobe/s3mock:latest
+docker.io/adobe/s3mock:latest
+pull_ok adobe/s3mock:latest
+probing localstack/localstack:4
+4: Pulling from localstack/localstack
+8f8e414f46fb: Pulling fs layer
+769afa9d6f56: Pulling fs layer
+03af238a5946: Pulling fs layer
+2c9a273bfd95: Pulling fs layer
+e6179fff9c67: Pulling fs layer
+b5583a5fb044: Pulling fs layer
+12c1a002f999: Pulling fs layer
+42d2156912f8: Pulling fs layer
+98b811404cdb: Pulling fs layer
+7a90ee1dd316: Pulling fs layer
+63c2eb4c4671: Pulling fs layer
+9cc3af4a1f03: Pulling fs layer
+8367558aab77: Pulling fs layer
+b0515e025da9: Pulling fs layer
+2f9a194024cd: Pulling fs layer
+686599c79c87: Pulling fs layer
+4ea7109cc208: Pulling fs layer
+af3805d8812a: Pulling fs layer
+9b42d610f408: Pulling fs layer
+9002e2e6b3e0: Pulling fs layer
+f1cadbd7abd2: Pulling fs layer
+b21337b36fa4: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+f3a862c1abac: Pulling fs layer
+4f4fb700ef54: Already exists
+8367558aab77: Download complete
+b0515e025da9: Download complete
+af3805d8812a: Download complete
+2f9a194024cd: Download complete
+f3a862c1abac: Download complete
+9b42d610f408: Download complete
+b5583a5fb044: Download complete
+42d2156912f8: Download complete
+03af238a5946: Download complete
+63c2eb4c4671: Download complete
+8f8e414f46fb: Download complete
+2c9a273bfd95: Download complete
+9002e2e6b3e0: Download complete
+f1cadbd7abd2: Download complete
+98b811404cdb: Download complete
+7a90ee1dd316: Download complete
+b21337b36fa4: Download complete
+e6179fff9c67: Download complete
+686599c79c87: Download complete
+9cc3af4a1f03: Download complete
+b21337b36fa4: Pull complete
+769afa9d6f56: Download complete
+12c1a002f999: Download complete
+4ea7109cc208: Download complete
+03af238a5946: Pull complete
+f1cadbd7abd2: Pull complete
+686599c79c87: Pull complete
+769afa9d6f56: Pull complete
+9cc3af4a1f03: Pull complete
+4f4fb700ef54: Pull complete
+af3805d8812a: Pull complete
+f3a862c1abac: Pull complete
+b5583a5fb044: Pull complete
+42d2156912f8: Pull complete
+2c9a273bfd95: Pull complete
+e6179fff9c67: Pull complete
+12c1a002f999: Pull complete
+98b811404cdb: Pull complete
+2f9a194024cd: Pull complete
+b0515e025da9: Pull complete
+63c2eb4c4671: Pull complete
+7a90ee1dd316: Pull complete
+8367558aab77: Pull complete
+9b42d610f408: Pull complete
+8f8e414f46fb: Pull complete
+9002e2e6b3e0: Pull complete
+4ea7109cc208: Pull complete
+Digest: sha256:3ebc3759-redacted
+Status: Downloaded newer image for localstack/localstack:4
+docker.io/localstack/localstack:4
+pull_ok localstack/localstack:4
+resolved_image=bitnamilegacy/minio:latest

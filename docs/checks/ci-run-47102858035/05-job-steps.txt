@@ -1,0 +1,28 @@
+run_id=47102858035
+event=push
+head_sha=c30e6f6
+conclusion=success
+run_started_at=2026-12-03T12:09:32Z
+run_updated_at=2026-12-03T12:10:36Z
+run_wall_sec=64
+job=compose-e2e conclusion=success
+job_started_at=2026-12-03T12:09:35Z job_completed_at=2026-12-03T12:10:35Z job_wall_sec=60
+
+step  conclusion  duration_sec  name
+1    success    1.0    Set up job
+2    success    0.0    Run actions/checkout@v4
+3    success    4.0    Toolchain versions
+4    success    5.0    Pull images
+5    success    29.0    Build images
+6    success    11.0    Start stack
+7    success    0.0    Stack status
+8    success    0.0    Database version
+9    success    1.0    MinIO health and bucket
+10    success    4.0    Run e2e suite
+11    success    0.0    Object store contents after the run
+12    success    0.0    Collected reports
+13    success    0.0    Service logs
+14    success    1.0    Upload evidence
+15    success    1.0    Teardown
+30    success    0.0    Post Run actions/checkout@v4
+31    success    0.0    Complete job

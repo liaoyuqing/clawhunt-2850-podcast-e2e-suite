@@ -1,0 +1,24 @@
+ Network podcast-e2e_default Creating 
+ Network podcast-e2e_default Created 
+ Volume podcast-e2e_minio-data Creating 
+ Volume podcast-e2e_minio-data Created 
+ Container podcast-e2e-redis-1 Creating 
+ Container podcast-e2e-postgres-1 Creating 
+ Container podcast-e2e-minio-1 Creating 
+ Container podcast-e2e-redis-1 Created 
+ Container podcast-e2e-postgres-1 Created 
+ Container podcast-e2e-minio-1 Created 
+ Container podcast-e2e-api-1 Creating 
+ Container podcast-e2e-api-1 Created 
+ Container podcast-e2e-postgres-1 Starting 
+ Container podcast-e2e-redis-1 Starting 
+ Container podcast-e2e-minio-1 Starting 
+ Container podcast-e2e-postgres-1 Started 
+ Container podcast-e2e-minio-1 Started 
+ Container podcast-e2e-redis-1 Started 
+ Container podcast-e2e-minio-1 Waiting 
+ Container podcast-e2e-postgres-1 Waiting 
+ Container podcast-e2e-redis-1 Waiting 
+ Container podcast-e2e-minio-1 Error dependency minio failed to start
+ Container podcast-e2e-redis-1 Error dependency redis failed to start
+dependency failed to start: container podcast-e2e-minio-1 exited (1)

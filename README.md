@@ -121,18 +121,21 @@ schema 整个 DROP 掉，不污染库里的其他对象。
   三个分发目标一起推到该去的状态，否则「撤销后仍能播」这类事故就是这么来的。
 - **不用任何固定地址字面量。** 服务监听地址由 `app/serve.py` 在运行时解析主机名得到，
   compose 里只用服务名互访，配置外置到环境变量。
-- **compose 里对象存储就是 MinIO（S3 协议），本机离线才退化成目录。** compose 起
-  `minio/minio` 服务，api 与 tests 都走 `STORAGE_BACKEND=s3`、`S3_ENDPOINT_URL=http://minio:9000`、
-  `S3_BUCKET=podcast-media`，桶在 api 启动时自动创建；用例除了看接口返回值，还会在测试进程里
-  用 boto3 直接 `head_object` + `list_objects_v2` 复核「对象确实落在桶里」，不只看被测服务怎么说。
-  没有容器的场合把 `STORAGE_BACKEND` 留成 `local`（默认），走 `STORAGE_DIR` 目录，代码同一条路径。
-- **镜像来源可替换，不写死单一 registry。** compose 里对象存储的镜像是
-  `${MINIO_IMAGE:-minio/minio:RELEASE.2024-12-18T13-15-44Z}`；CI 的「Resolve object store image」
-  一步按 Docker Hub 固定 tag → Quay 同 tag → 两个 registry 的 latest 顺序试拉，第一个拉通的写进
-  `MINIO_IMAGE` 并记在 `artifacts/04-image-resolve.log`，之后 compose 全部沿用同一镜像。
-  这样既保留了固定 tag 的可复现性，又不会因为某个 registry 的匿名限流把整条流水线卡死；
-  postgres 与 redis 的拉取另有 4 次重试，过程写进 `artifacts/05-pull.log`。
-  无论走哪个 registry，对象存储始终是真的 MinIO 服务，不会退回本地卷冒充。
+- **compose 里对象存储就是 MinIO（S3 协议），本机离线才退化成目录。** compose 起 `minio` 服务
+  （`server /data --console-address ":9001"`），api 与 tests 都走 `STORAGE_BACKEND=s3`、
+  `S3_ENDPOINT_URL=http://minio:9000`、`S3_BUCKET=podcast-media`，桶在 api 启动时自动创建；
+  用例除了看接口返回值，还会在测试进程里用 boto3 直接 `head_object` + `list_objects_v2`
+  复核「对象确实落在桶里」，不只看被测服务怎么说。没有容器的场合把 `STORAGE_BACKEND` 留成
+  `local`（默认），走 `STORAGE_DIR` 目录，代码同一条路径。
+- **对象存储镜像是可替换的变量，但永远是 MinIO 服务本身。** compose 写的是
+  `${MINIO_IMAGE:-bitnamilegacy/minio:latest}`。选这个 tag 不是偏好，是抓取实测的结果：
+  交付时点 `minio/minio`（Docker Hub）返回 `pull access denied`、`quay.io/minio/minio`
+  返回 401、`bitnami/minio` 返回 not found、官方二进制源 `dl.min.io` 返回 410，
+  只有 `bitnamilegacy/minio`（Bitnami 归档的 MinIO 构建）能匿名拉通——它的日志是
+  MinIO 自己的 `cmd/xl-storage.go`、`API: SYSTEM.storage`，容器里 `mc ready local`
+  直接回 `The cluster 'local' is ready`，所以被测的仍是 MinIO 服务，不是别的 S3 模拟器。
+  探测明细在 `docs/checks/ci-run-47101878694/04-image-resolve.log`。若你的环境能拉到官方镜像，
+  或者有自建 registry 的同一镜像，把 `MINIO_IMAGE` 覆盖成它即可，compose 与用例都不用改。
 
 ## 已知边界
 
@@ -144,6 +147,7 @@ schema 整个 DROP 掉，不污染库里的其他对象。
 - 本地无容器时用 SQLite 跑，PostgreSQL 专有行为（并发、序列）不在该路径覆盖范围内，
   这部分由 compose 环境与 CI 覆盖。
 - **compose 链路不在开发机上跑**：开发机没有 docker / podman / nerdctl，wsl 也没有发行版，
-  所以 compose 交给 CI 的 ubuntu-latest 真跑。该次运行已通过（16 个用例全过、作业 45 秒），
-  运行号 47089199913，现场文件与报告在 `docs/checks/ci-run-47089199913/`，
-  详见 `docs/REPORT.md` 第五节。本机另给了 SQLite 与真实 PostgreSQL 16 两条等价路径的完整通过记录。
+  所以 compose 交给 CI 的 ubuntu-latest 真跑。最近一次通过的运行（16 个用例全过、作业 60 秒、
+  MinIO 健康且桶里确有对象）是运行号 47102858035，现场文件与报告在
+  `docs/checks/ci-run-47102858035/`，详见 `docs/REPORT.md` 第五节。本机另给了 SQLite 与
+  真实 PostgreSQL 16 两条等价路径的完整通过记录。

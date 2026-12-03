@@ -1,0 +1,102 @@
+attempt 1
+ Image postgres:16-alpine Pulling 
+ Image redis:7-alpine Pulling 
+ 6c0bde7286d0 Pulling fs layer 0B
+ 710f3da1112f Pulling fs layer 0B
+ f55179448640 Pulling fs layer 0B
+ ad83137ff0b2 Pulling fs layer 0B
+ 4a603bc2424c Pulling fs layer 0B
+ 0e50696bc150 Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ 4f4fb700ef54 Already exists 0B
+ 98e9a0326760 Pulling fs layer 0B
+ cc382d912eb7 Pulling fs layer 0B
+ 576cb8ef4643 Pulling fs layer 0B
+ 8e5860b895ab Pulling fs layer 0B
+ 881fc932939e Pulling fs layer 0B
+ b9f6a8f632b2 Pulling fs layer 0B
+ 6cedc56424d1 Pulling fs layer 0B
+ 7a36a4ed4172 Pulling fs layer 0B
+ 47714f1b82c2 Pulling fs layer 0B
+ 59b353deb50e Pulling fs layer 0B
+ 47714f1b82c2 Download complete 0B
+ 6c0bde7286d0 Download complete 0B
+ ad83137ff0b2 Download complete 0B
+ cc382d912eb7 Download complete 0B
+ 4a603bc2424c Download complete 0B
+ 6cedc56424d1 Download complete 0B
+ 7a36a4ed4172 Download complete 0B
+ 0e50696bc150 Download complete 0B
+ 710f3da1112f Download complete 0B
+ f55179448640 Downloading 12.42MB
+ 98e9a0326760 Download complete 0B
+ 576cb8ef4643 Downloading 2.097MB
+ 8e5860b895ab Downloading 170B
+ 710f3da1112f Extracting 1B
+ 576cb8ef4643 Downloading 28.31MB
+ dfed3a5d50b9 Downloading 24.69kB
+ f55179448640 Downloading 12.42MB
+ 5864e364268f Downloading 463.4kB
+ 8e5860b895ab Download complete 0B
+ 59b353deb50e Downloading 901.1kB
+ 881fc932939e Downloading 3.854MB
+ b9f6a8f632b2 Download complete 0B
+ 710f3da1112f Extracting 1B
+ 881fc932939e Download complete 0B
+ 576cb8ef4643 Downloading 53.48MB
+ 59b353deb50e Download complete 0B
+ dfed3a5d50b9 Download complete 0B
+ f55179448640 Download complete 0B
+ 5864e364268f Download complete 0B
+ 710f3da1112f Extracting 1B
+ 881fc932939e Extracting 1B
+ 576cb8ef4643 Downloading 88.08MB
+ 02682a6b40e8 Download complete 0B
+ dada3b93fb98 Download complete 0B
+ 6c0bde7286d0 Pull complete 0B
+ ad83137ff0b2 Extracting 1B
+ 6cedc56424d1 Pull complete 0B
+ 710f3da1112f Pull complete 0B
+ 881fc932939e Pull complete 0B
+ 59b353deb50e Pull complete 0B
+ 576cb8ef4643 Downloading 111.5MB
+ ad83137ff0b2 Pull complete 0B
+ cc382d912eb7 Pull complete 0B
+ 7a36a4ed4172 Pull complete 0B
+ f55179448640 Extracting 1B
+ 576cb8ef4643 Downloading 111.5MB
+ f55179448640 Extracting 1B
+ 576cb8ef4643 Downloading 111.5MB
+ f55179448640 Extracting 1B
+ 576cb8ef4643 Downloading 111.5MB
+ 576cb8ef4643 Downloading 111.5MB
+ 576cb8ef4643 Downloading 111.5MB
+ 576cb8ef4643 Downloading 111.5MB
+ f55179448640 Pull complete 0B
+ 4f4fb700ef54 Pull complete 0B
+ 4a603bc2424c Pull complete 0B
+ 0e50696bc150 Pull complete 0B
+ Image redis:7-alpine Pulled 
+ 576cb8ef4643 Download complete 0B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 1B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Extracting 2B
+ 576cb8ef4643 Pull complete 0B
+ 47714f1b82c2 Extracting 1B
+ 47714f1b82c2 Extracting 1B
+ 47714f1b82c2 Pull complete 0B
+ 8e5860b895ab Extracting 1B
+ 98e9a0326760 Pull complete 0B
+ 8e5860b895ab Pull complete 0B
+ b9f6a8f632b2 Pull complete 0B
+ Image postgres:16-alpine Pulled 
+pull_result=ok

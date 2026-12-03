@@ -1,0 +1,161 @@
+api-1       | INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+api-1       | INFO  [alembic.runtime.migration] Will assume transactional DDL.
+api-1       | INFO  [alembic.runtime.migration] Running upgrade  -> 4eedabfffdd7, initial podcast schema
+api-1       | INFO:     Started server process [1]
+api-1       | INFO:     Waiting for application startup.
+api-1       | INFO:     Application startup complete.
+api-1       | INFO:     Uvicorn running on http://container-ip:8000 (Press CTRL+C to quit)
+api-1       | INFO:     container-ip:58664 - "GET /healthz HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/programs HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/programs/e8772ad9-6ecf-449b-a2da-92575b399895/episodes HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/stub/wechat/subscribers HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/chapters HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/audio HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "GET /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/audio HTTP/1.1" 200 OK
+postgres-1  | The files belonging to this database system will be owned by user "postgres".
+postgres-1  | This user must also own the server process.
+postgres-1  | 
+postgres-1  | The database cluster will be initialized with locale "en_US.utf8".
+postgres-1  | The default database encoding has accordingly been set to "UTF8".
+postgres-1  | The default text search configuration will be set to "english".
+postgres-1  | 
+postgres-1  | Data page checksums are disabled.
+postgres-1  | 
+postgres-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgres-1  | creating subdirectories ... ok
+postgres-1  | selecting dynamic shared memory implementation ... posix
+postgres-1  | selecting default max_connections ... 100
+postgres-1  | selecting default shared_buffers ... 128MB
+postgres-1  | selecting default time zone ... UTC
+postgres-1  | creating configuration files ... ok
+postgres-1  | running bootstrap script ... ok
+postgres-1  | sh: locale: not found
+postgres-1  | 2026-12-03 12:10:17.763 UTC [34] WARNING:  no usable system locales were found
+postgres-1  | performing post-bootstrap initialization ... ok
+postgres-1  | initdb: warning: enabling "trust" authentication for local connections
+postgres-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1  | syncing data to disk ... ok
+postgres-1  | 
+postgres-1  | 
+postgres-1  | Success. You can now start the database server using:
+postgres-1  | 
+postgres-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgres-1  | 
+postgres-1  | waiting for server to start....2026-12-03 12:10:18.530 UTC [40] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/guests HTTP/1.1" 201 Created
+minio-1     | [38;5;6m [38;5;5m12:10:17.37 [0m[38;5;2mINFO [0m ==> 
+redis-1     | 1:C 03 Dec 2026 12:10:17.373 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+api-1       | INFO:     container-ip:36304 - "PATCH /api/v1/podcasts/licenses/193c21d0-bd06-4c95-881d-4f683085ac91 HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "PATCH /api/v1/podcasts/licenses/bc23a342-d151-41a9-a9c2-712251ddb23d HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/flags/import HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "PATCH /api/v1/podcasts/flags/8e3fa2ec-fb8e-4198-8651-0e2404059b04 HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "PATCH /api/v1/podcasts/flags/01a95c9f-eae8-4447-b44e-cb3c1bdeef4e HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "PATCH /api/v1/podcasts/flags/869a2e2a-0d6b-425a-af99-5ee3899bbfbc HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "GET /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/flags HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/submit-review HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/submit-review HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/staff-approve HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "GET /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/licenses HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/publish HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "GET /feed/founder-salon-e2e.xml HTTP/1.1" 200 OK
+postgres-1  | 2026-12-03 12:10:18.531 UTC [40] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+redis-1     | 1:C 03 Dec 2026 12:10:17.373 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+postgres-1  | 2026-12-03 12:10:18.533 UTC [43] LOG:  database system was shut down at 2026-12-03 12:10:18 UTC
+redis-1     | 1:C 03 Dec 2026 12:10:17.373 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+minio-1     | [38;5;6m [38;5;5m12:10:17.37 [0m[38;5;2mINFO [0m ==> [1mWelcome to the Bitnami minio container[0m
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/stub/wechat/subscribers HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "GET /api/v1/podcasts/stub/wechat/messages HTTP/1.1" 200 OK
+redis-1     | 1:C 03 Dec 2026 12:10:17.373 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+redis-1     | 1:M 03 Dec 2026 12:10:17.373 * monotonic clock: POSIX clock_gettime
+postgres-1  | 2026-12-03 12:10:18.536 UTC [40] LOG:  database system is ready to accept connections
+postgres-1  |  done
+postgres-1  | server started
+postgres-1  | CREATE DATABASE
+postgres-1  | 
+postgres-1  | 
+postgres-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgres-1  | 
+postgres-1  | waiting for server to shut down....2026-12-03 12:10:18.680 UTC [40] LOG:  received fast shutdown request
+postgres-1  | 2026-12-03 12:10:18.699 UTC [40] LOG:  aborting any active transactions
+postgres-1  | 2026-12-03 12:10:18.701 UTC [40] LOG:  background worker "logical replication launcher" (PID 46) exited with exit code 1
+postgres-1  | 2026-12-03 12:10:18.702 UTC [41] LOG:  shutting down
+postgres-1  | 2026-12-03 12:10:18.703 UTC [41] LOG:  checkpoint starting: shutdown immediate
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/listen-events HTTP/1.1" 202 Accepted
+postgres-1  | 2026-12-03 12:10:18.786 UTC [41] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.082 s, sync=0.002 s, total=0.084 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/listen-events HTTP/1.1" 202 Accepted
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/listen-events HTTP/1.1" 202 Accepted
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/metrics/rollup HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "GET /api/v1/podcasts/dashboard?program_id=e8772ad9-6ecf-449b-a2da-92575b399895&date=2026-11-20 HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/licenses/193c21d0-bd06-4c95-881d-4f683085ac91/revoke HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "GET /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "GET /feed/founder-salon-e2e.xml HTTP/1.1" 200 OK
+postgres-1  | 2026-12-03 12:10:18.793 UTC [40] LOG:  database system is shut down
+postgres-1  |  done
+postgres-1  | server stopped
+postgres-1  | 
+postgres-1  | PostgreSQL init process complete; ready for start up.
+postgres-1  | 
+minio-1     | [38;5;6m [38;5;5m12:10:17.37 [0m[38;5;2mINFO [0m ==> Subscribe to project updates by watching [1mhttps://github.com/bitnami/containers[0m
+minio-1     | [38;5;6m [38;5;5m12:10:17.37 [0m[38;5;2mINFO [0m ==> Did you know there are enterprise versions of the Bitnami catalog? For enhanced secure software supply chain features, unlimited pulls from Docker, LTS support, or application customization, see Bitnami Premium or Tanzu Application Catalog. See https://www.arrow.com/globalecs/na/vendors/bitnami/ for more information.
+minio-1     | 
+minio-1     | [38;5;6m [38;5;5m12:10:17.37 [0m[38;5;2mINFO [0m ==> 
+minio-1     | INFO: Formatting 1st pool, 1 set(s), 1 drives per set.
+minio-1     | INFO: WARNING: Host local has more than 0 drives of set. A host failure will result in data becoming unavailable.
+minio-1     | MinIO Object Storage Server
+minio-1     | Copyright: 2015-2026 MinIO, Inc.
+minio-1     | License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+minio-1     | Version: DEVELOPMENT.2025-05-24T17-08-30Z (go1.24.2 linux/amd64)
+minio-1     | 
+minio-1     | API: http://container-ip:9000  http://container-ip:9000 
+minio-1     | 
+minio-1     | Docs: https://docs.min.io
+postgres-1  | 2026-12-03 12:10:18.913 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+api-1       | INFO:     container-ip:36304 - "GET /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/distributions HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/51f9153d-8275-47d7-9825-e3ae6db2b46e/publish HTTP/1.1" 422 Unprocessable Entity
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/programs HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/programs/b4d4dc01-ec8d-4826-96be-aec11f74587b/episodes HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/872aba13-71ea-4efd-92ab-b6af00b48798/chapters HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/872aba13-71ea-4efd-92ab-b6af00b48798/audio HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/872aba13-71ea-4efd-92ab-b6af00b48798/guests HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "PATCH /api/v1/podcasts/licenses/7e62b3b5-fc77-4739-89c9-5d1bac9b790a HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "PATCH /api/v1/podcasts/licenses/1d4da70e-db49-44d8-8148-d09c1b89059c HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/872aba13-71ea-4efd-92ab-b6af00b48798/submit-review HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/872aba13-71ea-4efd-92ab-b6af00b48798/staff-approve HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/872aba13-71ea-4efd-92ab-b6af00b48798/publish HTTP/1.1" 401 Unauthorized
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/872aba13-71ea-4efd-92ab-b6af00b48798/publish HTTP/1.1" 403 Forbidden
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/872aba13-71ea-4efd-92ab-b6af00b48798/publish HTTP/1.1" 422 Unprocessable Entity
+api-1       | INFO:     container-ip:36304 - "GET /api/v1/podcasts/episodes/872aba13-71ea-4efd-92ab-b6af00b48798 HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/programs HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/programs/81c46e77-5d8b-4356-be9c-c06131596e88/episodes HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/094dea08-fbf9-4445-a485-c200022ffb6b/chapters HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/094dea08-fbf9-4445-a485-c200022ffb6b/audio HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/094dea08-fbf9-4445-a485-c200022ffb6b/guests HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "PATCH /api/v1/podcasts/licenses/3821c853-0c73-42dd-9fef-f1d780b54312 HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "PATCH /api/v1/podcasts/licenses/c8cfae14-88f1-4f14-bfc2-da451c4b5dcf HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/094dea08-fbf9-4445-a485-c200022ffb6b/flags/import HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/094dea08-fbf9-4445-a485-c200022ffb6b/submit-review HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/094dea08-fbf9-4445-a485-c200022ffb6b/staff-approve HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/094dea08-fbf9-4445-a485-c200022ffb6b/publish HTTP/1.1" 422 Unprocessable Entity
+api-1       | INFO:     container-ip:36304 - "GET /api/v1/podcasts/episodes/094dea08-fbf9-4445-a485-c200022ffb6b/flags HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "PATCH /api/v1/podcasts/flags/11c16d1b-78bf-423c-9ab7-6bf4e28f4535 HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/094dea08-fbf9-4445-a485-c200022ffb6b/publish HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/programs HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/programs/1c6d57e5-babd-41e8-84bd-f2ac4c3bde4c/episodes HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/episodes/42f70cd1-4600-41ae-9b6c-e25464711dc9/guests HTTP/1.1" 201 Created
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 410 Gone
+api-1       | INFO:     container-ip:36304 - "GET /api/v1/podcasts/episodes/42f70cd1-4600-41ae-9b6c-e25464711dc9/licenses HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:36304 - "POST /api/v1/podcasts/licenses/confirm HTTP/1.1" 200 OK
+api-1       | INFO:     container-ip:56056 - "GET /healthz HTTP/1.1" 200 OK
+redis-1     | 1:M 03 Dec 2026 12:10:17.374 * Running mode=standalone, port=6379.
+redis-1     | 1:M 03 Dec 2026 12:10:17.375 * Server initialized
+postgres-1  | 2026-12-03 12:10:18.913 UTC [1] LOG:  listening on IPv4 address "container-ip", port 5432
+postgres-1  | 2026-12-03 12:10:18.913 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1  | 2026-12-03 12:10:18.914 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+redis-1     | 1:M 03 Dec 2026 12:10:17.375 * Ready to accept connections tcp
+postgres-1  | 2026-12-03 12:10:18.917 UTC [56] LOG:  database system was shut down at 2026-12-03 12:10:18 UTC
+postgres-1  | 2026-12-03 12:10:18.923 UTC [1] LOG:  database system is ready to accept connections
